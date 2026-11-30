@@ -1,51 +1,65 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>カルテ編集確認</title>
+	<meta charset="UTF-8">
+	<title>カルテ編集確認</title>
 </head>
+
 <body>
 
-<h1>カルテ編集内容確認</h1>
+	<h1>カルテ編集内容確認</h1>
 
-<p>以下の内容に変更します。</p>
+	<p>以下の内容に変更します。</p>
 
-<p>カルテID：
-    <span th:text="${medicalRecord.medicalRecordId}"></span>
-</p>
+	<p>カルテID：
+		<span th:text="${medicalRecordEditForm.medId}"></span>
+	</p>
 
-<p>患者ID：
-    <span th:text="${medicalRecord.patientId}"></span>
-</p>
+	<p>患者ID：
+		<span th:text="${patient.patId}"></span>
+	</p>
 
-<p>患者名：
-    <span th:text="${medicalRecord.patientName}"></span>
-</p>
+	<p>患者名：
+		<span th:text="${patient.patName}"></span>
+	</p>
 
-<p>担当勤務者：
-    <span th:text="${medicalRecord.staffName}"></span>
-</p>
+	<p>編集者：
+		<span th:text="${employee.empName}"></span>
+	</p>
 
-<p>カルテ内容：
-    <span th:text="${medicalRecord.recordContent}"></span>
-</p>
+	<p>診断内容：
+		<span th:text="${medicalRecordEditForm.diagnosisDetails}" style="white-space: pre-wrap;"></span>
+	</p>
 
-<form th:action="@{/medicalrecord/edit}"
-      th:object="${medicalRecord}" method="post">
+	<p>処置内容：
+		<span th:text="${medicalRecordEditForm.treatmentDetails}" style="white-space: pre-wrap;"></span>
+	</p>
 
-    <input type="hidden" th:field="*{medicalRecordId}">
-    <input type="hidden" th:field="*{patientId}">
-    <input type="hidden" th:field="*{patientName}">
-    <input type="hidden" th:field="*{staffName}">
-    <input type="hidden" th:field="*{recordContent}">
+	<p>処方内容：
+		<span th:text="${medicalRecordEditForm.prescriptionDetails}" style="white-space: pre-wrap;"></span>
+	</p>
 
-    <button type="submit">更新する</button>
+	<p>備考：
+		<span th:text="${medicalRecordEditForm.remarks}" style="white-space: pre-wrap;"></span>
+	</p>
 
-    <a th:href="@{/medicalrecord}">
-        戻る
-    </a>
+	<form th:action="@{/employee/medicalRecordEditCompletion}" th:object="${medicalRecordEditForm}" method="post">
 
-</form>
+		<input type="hidden" th:field="*{medId}">
+		<input type="hidden" th:field="*{diagnosisDetails}">
+		<input type="hidden" th:field="*{treatmentDetails}">
+		<input type="hidden" th:field="*{prescriptionDetails}">
+		<input type="hidden" th:field="*{remarks}">
+
+		<button type="submit">更新する</button>
+
+		<button type="submit" th:formaction="@{/employee/medicalRecordEditBack}">
+			戻る
+		</button>
+
+	</form>
 
 </body>
+
 </html>

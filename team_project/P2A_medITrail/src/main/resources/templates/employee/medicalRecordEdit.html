@@ -1,39 +1,109 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>カルテ編集</title>
+	<meta charset="UTF-8">
+	<title>カルテ編集</title>
 </head>
+
 <body>
 
-<h1>カルテ編集</h1>
+	<h1>カルテ編集</h1>
 
-<form th:action="@{/medicalrecord/edit/check}"
-      th:object="${medicalRecord}" method="post">
+	<p>カルテID：<span th:text="${medicalRecordEditForm.medId}"></span></p>
+	<p>患者ID：<span th:text="${patient.patId}"></span></p>
+	<p>患者名：<span th:text="${patient.patName}"></span></p>
+	<p>編集者：<span th:text="${employee.empName}"></span></p>
 
-    <input type="hidden" th:field="*{medicalRecordId}">
+	<form th:action="@{/employee/medicalRecordEditCheck}" th:object="${medicalRecordEditForm}" method="post">
 
-    <label>患者ID</label>
-    <input type="text" th:field="*{patientId}" readonly>
-    <br><br>
+		<input type="hidden" th:field="*{medId}">
 
-    <label>患者名</label>
-    <input type="text" th:field="*{patientName}" readonly>
-    <br><br>
+		<label>診断内容</label>
 
-    <label>担当勤務者</label>
-    <input type="text" th:field="*{staffName}" required>
-    <br><br>
+		<select id="categorySelect">
+			<option value="">カテゴリーを選択してください</option>
+			<option th:each="category : ${categoryList}" th:value="${category}" th:text="${category}">
+			</option>
+		</select>
 
-    <label>カルテ内容</label>
-    <textarea th:field="*{recordContent}" required></textarea>
-    <br><br>
+		<select id="fixedTextSelect">
+			<option value="">定型文を選択してください</option>
+			<option th:each="fixedText : ${fixedTextList}" th:value="${fixedText.fixedText}"
+				th:text="${fixedText.title}" th:data-category="${fixedText.category}">
+			</option>
+		</select>
 
-    <button type="submit">変更内容を確認する</button>
+		<button type="button" id="addFixedTextButton">追加</button>
 
-    <a th:href="@{/medicalrecord}">戻る</a>
+		<textarea th:field="*{diagnosisDetails}"></textarea>
 
-</form>
+		<br><br>
+
+		<label>処置内容</label>
+		<textarea th:field="*{treatmentDetails}"></textarea>
+
+		<br><br>
+
+		<label>処方内容</label>
+		<textarea th:field="*{prescriptionDetails}"></textarea>
+
+		<br><br>
+
+		<label>備考</label>
+		<textarea th:field="*{remarks}"></textarea>
+
+		<br><br>
+
+		<button type="submit">変更内容を確認する</button>
+
+		<a th:href="@{/employee/patientDetail(patId=${patient.patId})}">
+			戻る
+		</a>
+
+	</form>
+
+	<script>
+		const categorySelect = document.getElementById("categorySelect");
+		const fixedTextSelect = document.getElementById("fixedTextSelect");
+		const addFixedTextButton = document.getElementById("addFixedTextButton");
+		const diagnosisDetails = document.getElementById("diagnosisDetails");
+
+		const allOptions = Array.from(fixedTextSelect.options);
+
+		categorySelect.addEventListener("change", function () {
+
+			const selectedCategory = categorySelect.value;
+
+			fixedTextSelect.innerHTML = "";
+
+			for (const option of allOptions) {
+				if (option.value === "" ||
+					option.dataset.category === selectedCategory) {
+
+					fixedTextSelect.appendChild(option.cloneNode(true));
+				}
+			}
+		});
+
+		categorySelect.dispatchEvent(new Event("change"));
+
+		addFixedTextButton.addEventListener("click", function () {
+
+			const selectedText = fixedTextSelect.value;
+
+			if (selectedText === "") {
+				return;
+			}
+
+			if (diagnosisDetails.value === "") {
+				diagnosisDetails.value = selectedText;
+			} else {
+				diagnosisDetails.value += "\n" + selectedText;
+			}
+		});
+	</script>
 
 </body>
+
 </html>

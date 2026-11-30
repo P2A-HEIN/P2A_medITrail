@@ -49,14 +49,11 @@
 		<section aria-labelledby="search-title">
 			<h2 id="search-title">患者検索</h2>
 
-			<!-- 検索処理は後から実装します。 -->
-			<form action="petientList.html" method="get">
+			<form th:action="@{/employee/patientList}" method="get">
 				<label for="keyword">
 					患者ID・患者名・担当勤務者名
 				</label>
-
-				<input type="search" id="keyword" name="keyword">
-
+				<input type="search" id="keyword" name="keyword" th:value="${keyword}">
 				<button type="submit">検索</button>
 			</form>
 		</section>
@@ -89,6 +86,9 @@
 								詳細を開く
 							</a>
 						</td>
+					</tr>
+					<tr th:if="${#lists.isEmpty(patientList)}">
+						<td colspan="5">該当する患者がいません。</td>
 					</tr>
 				</tbody>
 			</table>

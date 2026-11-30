@@ -1,5 +1,7 @@
 package jp.co.medITrail.controller.patientManagement;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,13 +39,68 @@ public class PatientInformationRegistrationController {
 	private EmployeeRepository employeeRepository;
 
 	@RequestMapping(path = "/employee/patientList", method = RequestMethod.GET)
-	public String patientList(HttpSession session, Model model) {
+	public String patientList(String keyword, HttpSession session, Model model) {
 
 		Integer hosId = (Integer) session.getAttribute("hosId");
 
-		List<Patient> patientList = patientRepository.findByHosIdAndDeleteFlagOrderByPatIdAsc(hosId, 0);
+		if (hosId == null) {
+			return "redirect:/";
+		}
+
+		List<Patient> patientList = new ArrayList<>();
+
+		if (keyword == null || keyword.isBlank()) {
+
+			patientList = patientRepository
+					.findByHosIdAndDeleteFlagOrderByPatIdAsc(hosId, 0);
+
+		} else {
+
+			keyword = keyword.strip();
+
+			if (keyword.matches("[0-9]{1,8}")) {
+
+				Integer patId = Integer.valueOf(keyword);
+
+				Patient patient = patientRepository
+						.findByPatIdAndHosIdAndDeleteFlag(patId, hosId, 0);
+
+				if (patient != null) {
+					patientList.add(patient);
+				}
+
+			} else {
+
+				patientList = patientRepository
+						.findByHosIdAndDeleteFlagAndPatNameContainingOrderByPatIdAsc(
+								hosId, 0, keyword);
+
+				List<Patient> employeeSearchList = patientRepository
+						.searchByEmployeeName(hosId, keyword);
+
+				for (Patient patient : employeeSearchList) {
+
+					boolean exists = false;
+
+					for (Patient existingPatient : patientList) {
+
+						if (existingPatient.getPatId().equals(patient.getPatId())) {
+							exists = true;
+							break;
+						}
+					}
+
+					if (!exists) {
+						patientList.add(patient);
+					}
+				}
+
+				patientList.sort(Comparator.comparing(Patient::getPatId));
+			}
+		}
 
 		model.addAttribute("patientList", patientList);
+		model.addAttribute("keyword", keyword);
 
 		return "employee/patientList";
 	}

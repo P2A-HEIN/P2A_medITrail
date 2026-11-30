@@ -14,7 +14,7 @@
 		<nav aria-label="共通メニュー">
 			<ul>
 				<li><a href="empTop.html">ダッシュボード</a></li>
-				<li><a href="petientList.html">患者管理</a></li>
+				<li><a th:href="@{/employee/patientList}">患者管理</a></li>
 				<li><a href="operationGuide.html">操作ガイド</a></li>
 			</ul>
 		</nav>
@@ -39,8 +39,11 @@
 				<dd th:text="${patient.gender == 1 ? '男性' : (patient.gender == 2 ? '女性' : '未設定')}">未設定</dd>
 			</dl>
 			<p>
-				<a href="patientEdit.html">患者情報を編集する</a>
-				<a href="patientDeleteCheck.html">患者情報を削除する</a>
+				<a th:href="@{/employee/patientEdit(patId=${patient.patId})}">患者情報を編集する</a>
+			<form th:action="@{/employee/patientDeleteCheck}" method="post">
+				<input type="hidden" name="patId" th:value="${patient.patId}">
+				<button type="submit">患者情報を削除する</button>
+			</form>
 			</p>
 		</section>
 
@@ -125,7 +128,11 @@
 								サンプル備考
 							</p>
 						</td>
-						<td>―</td>
+						<td>
+							<a th:href="@{/employee/medicalRecordEdit(medId=${record.medId})}">
+								編集する
+							</a>
+						</td>
 					</tr>
 
 					<tr th:if="${#lists.isEmpty(medicalRecordList)}">
@@ -136,7 +143,7 @@
 			</table>
 		</section>
 
-		<p><a href="petientList.html">患者一覧へ戻る</a></p>
+		<a th:href="@{/employee/patientList}">患者一覧へ戻る</a>
 	</main>
 </body>
 
