@@ -11,8 +11,22 @@
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
 		<nav aria-label="共通メニュー">
-			<a href="empTop.html">ダッシュボード</a>
-			<a th:href="@{/employee/patientList}">患者管理</a>
+			<ul>
+				<li>
+					<a th:href="@{/employee/empTop}">トップ</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/patientList}">患者管理</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/operationGuide}">操作ガイド</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
 		</nav>
 	</header>
 

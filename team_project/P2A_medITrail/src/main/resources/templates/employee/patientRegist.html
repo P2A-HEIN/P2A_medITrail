@@ -11,8 +11,22 @@
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
 		<nav aria-label="共通メニュー">
-			<a href="empTop.html">ダッシュボード</a>
-			<a th:href="@{/employee/patientList}">患者管理</a>
+			<ul>
+				<li>
+					<a th:href="@{/employee/empTop}">トップ</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/patientList}">患者管理</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/operationGuide}">操作ガイド</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
 		</nav>
 	</header>
 
@@ -23,20 +37,23 @@
 		<form th:action="@{/employee/patientRegistCheck}" method="post">
 			<div>
 				<label for="patName">氏名（必須）</label>
-				<input type="text" id="patName" name="patName" autocomplete="name" required>
+				<input type="text" id="patName" name="patName" th:value="${patientForm?.patName}" autocomplete="name"
+					required>
 			</div>
 
 			<div>
 				<label for="birth">生年月日（必須）</label>
-				<input type="date" id="birth" name="birth" autocomplete="bday" required>
+				<input type="date" id="birth" name="birth"
+					th:value="${patientForm != null and patientForm.birth != null ? #dates.format(patientForm.birth, 'yyyy-MM-dd') : ''}"
+					autocomplete="bday" required>
 			</div>
 
 			<div>
 				<label for="gender">性別（必須）</label>
 				<select id="gender" name="gender" required>
 					<option value="">選択してください</option>
-					<option value="1">男性</option>
-					<option value="2">女性</option>
+					<option value="1" th:selected="${patientForm?.gender == 1}">男性</option>
+					<option value="2" th:selected="${patientForm?.gender == 2}">女性</option>
 				</select>
 			</div>
 

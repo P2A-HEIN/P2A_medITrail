@@ -193,4 +193,13 @@ public class PatientInformationRegistrationController {
 
 	}
 
+	@RequestMapping(path = "/employee/patientRegist/back", method = RequestMethod.POST)
+	public String patientInformationRegistrationBack(
+			PatientInformationRegistrationForm form, Model model) {
+
+		model.addAttribute("patientForm", form);
+
+		return "employee/patientRegist";
+	}
+
 }

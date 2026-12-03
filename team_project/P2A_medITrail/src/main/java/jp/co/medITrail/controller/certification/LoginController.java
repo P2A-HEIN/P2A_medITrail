@@ -47,10 +47,15 @@ public class LoginController {
 			session.setAttribute("hosId", hosId);
 			session.setAttribute("empId", employee.getEmpId());
 			session.setAttribute("role", "employee");
-			return "employee/empTop";
+			return "redirect:/employee/empTop";
 		}
 
 		return "login";
+	}
+
+	@RequestMapping(path = "/employee/empTop", method = RequestMethod.GET)
+	public String employeeTop() {
+		return "employee/empTop";
 	}
 
 }
