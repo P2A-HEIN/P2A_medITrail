@@ -113,7 +113,7 @@ public class MedicalRecordCreationController {
 		return "employee/medicalRecordRegistCheck";
 	}
 
-	@RequestMapping(path = "/employee/medicalRecordRegistBack", method = RequestMethod.POST)
+	@RequestMapping(path = "/employee/medicalRecordRegist/back", method = RequestMethod.POST)
 	public String medicalRecordCreationBack(MedicalRecordCreationForm form, HttpSession session, Model model) {
 
 		Integer empId = (Integer) session.getAttribute("empId");

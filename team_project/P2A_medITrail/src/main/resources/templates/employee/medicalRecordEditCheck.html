@@ -3,63 +3,83 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>カルテ編集確認</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>カルテ編集確認 | medITrail</title>
 </head>
 
 <body>
+	<header>
+		<p>電子カルテ支援システム medITrail</p>
+		<nav aria-label="共通メニュー">
+			<ul>
+				<li>
+					<a th:href="@{/employee/empTop}">トップ</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/patientList}">患者管理</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/operationGuide}">操作ガイド</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<h1>カルテ編集内容確認</h1>
 
-	<h1>カルテ編集内容確認</h1>
+		<p>以下の内容に変更します。</p>
 
-	<p>以下の内容に変更します。</p>
+		<p>カルテID：
+			<span th:text="${medicalRecordEditForm.medId}"></span>
+		</p>
 
-	<p>カルテID：
-		<span th:text="${medicalRecordEditForm.medId}"></span>
-	</p>
+		<p>患者ID：
+			<span th:text="${patient.patId}"></span>
+		</p>
 
-	<p>患者ID：
-		<span th:text="${patient.patId}"></span>
-	</p>
+		<p>患者名：
+			<span th:text="${patient.patName}"></span>
+		</p>
 
-	<p>患者名：
-		<span th:text="${patient.patName}"></span>
-	</p>
+		<p>編集者：
+			<span th:text="${employee.empName}"></span>
+		</p>
 
-	<p>編集者：
-		<span th:text="${employee.empName}"></span>
-	</p>
+		<p>診断内容：
+			<span th:text="${medicalRecordEditForm.diagnosisDetails}" style="white-space: pre-wrap;"></span>
+		</p>
 
-	<p>診断内容：
-		<span th:text="${medicalRecordEditForm.diagnosisDetails}" style="white-space: pre-wrap;"></span>
-	</p>
+		<p>処置内容：
+			<span th:text="${medicalRecordEditForm.treatmentDetails}" style="white-space: pre-wrap;"></span>
+		</p>
 
-	<p>処置内容：
-		<span th:text="${medicalRecordEditForm.treatmentDetails}" style="white-space: pre-wrap;"></span>
-	</p>
+		<p>処方内容：
+			<span th:text="${medicalRecordEditForm.prescriptionDetails}" style="white-space: pre-wrap;"></span>
+		</p>
 
-	<p>処方内容：
-		<span th:text="${medicalRecordEditForm.prescriptionDetails}" style="white-space: pre-wrap;"></span>
-	</p>
+		<p>備考：
+			<span th:text="${medicalRecordEditForm.remarks}" style="white-space: pre-wrap;"></span>
+		</p>
 
-	<p>備考：
-		<span th:text="${medicalRecordEditForm.remarks}" style="white-space: pre-wrap;"></span>
-	</p>
+		<form th:action="@{/employee/medicalRecordEditCompletion}" th:object="${medicalRecordEditForm}" method="post">
 
-	<form th:action="@{/employee/medicalRecordEditCompletion}" th:object="${medicalRecordEditForm}" method="post">
+			<input type="hidden" th:field="*{medId}">
+			<input type="hidden" th:field="*{diagnosisDetails}">
+			<input type="hidden" th:field="*{treatmentDetails}">
+			<input type="hidden" th:field="*{prescriptionDetails}">
+			<input type="hidden" th:field="*{remarks}">
 
-		<input type="hidden" th:field="*{medId}">
-		<input type="hidden" th:field="*{diagnosisDetails}">
-		<input type="hidden" th:field="*{treatmentDetails}">
-		<input type="hidden" th:field="*{prescriptionDetails}">
-		<input type="hidden" th:field="*{remarks}">
+			<button type="submit">更新する</button>
 
-		<button type="submit">更新する</button>
+			<button type="submit" th:formaction="@{/employee/medicalRecordEdit/back}">戻る</button>
 
-		<button type="submit" th:formaction="@{/employee/medicalRecordEditBack}">
-			戻る
-		</button>
-
-	</form>
-
+		</form>
+	</main>
 </body>
 
 </html>

@@ -1,24 +1,36 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>勤務者登録完了 | medITrail</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>勤務者登録完了 | medITrail</title>
 </head>
+
 <body>
-    <header>
-        <p>電子カルテ支援システム medITrail</p>
-    </header>
+	<header>
+		<p>電子カルテ支援システム medITrail</p>
+		<nav aria-label="共通メニュー">
+			<ul>
+				<li>
+					<a th:href="@{/admin/empList}">勤務者管理</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
+		</nav>
+	</header>
 
-    <main>
-        <h1>勤務者登録完了</h1>
+	<main>
+		<h1>勤務者登録完了</h1>
 
-        <p>勤務者情報の登録が完了しました。</p>
+		<p>勤務者情報の登録が完了しました。</p>
 
-        <a href="empList.html"
-           th:href="@{/admin/empList}">
-            勤務者一覧へ戻る
-        </a>
-    </main>
+		<a th:href="@{/admin/empList}">勤務者一覧へ戻る</a>
+	</main>
 </body>
+
 </html>

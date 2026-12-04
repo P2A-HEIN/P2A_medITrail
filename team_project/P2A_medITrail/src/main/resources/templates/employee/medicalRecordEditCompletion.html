@@ -3,19 +3,41 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>カルテ編集完了</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>カルテ編集完了 | medITrail</title>
 </head>
 
 <body>
+	<header>
+		<p>電子カルテ支援システム medITrail</p>
+		<nav aria-label="共通メニュー">
+			<ul>
+				<li>
+					<a th:href="@{/employee/empTop}">トップ</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/patientList}">患者管理</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/operationGuide}">操作ガイド</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<h1>カルテ編集完了</h1>
 
-	<h1>カルテ編集完了</h1>
+		<p>カルテの編集が完了しました。</p>
 
-	<p>カルテの編集が完了しました。</p>
-
-	<a th:href="@{/employee/patientDetail(patId=${patId})}">
-		患者詳細へ戻る
-	</a>
-
+		<a th:href="@{/employee/patientDetail(patId=${patId})}">
+			患者詳細へ戻る
+		</a>
+	</main>
 </body>
 
 </html>

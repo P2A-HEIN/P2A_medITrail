@@ -145,7 +145,7 @@ public class MedicalRecordEditController {
 		return "employee/medicalRecordEditCheck";
 	}
 
-	@RequestMapping(path = "/employee/medicalRecordEditBack", method = RequestMethod.POST)
+	@RequestMapping(path = "/employee/medicalRecordEdit/back", method = RequestMethod.POST)
 	public String medicalRecordEditBack(MedicalRecordEditForm form,
 			HttpSession session, Model model) {
 

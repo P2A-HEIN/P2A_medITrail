@@ -10,17 +10,30 @@
 <body>
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
+		<nav aria-label="共通メニュー">
+			<ul>
+				<li>
+					<a th:href="@{/admin/empList}">勤務者管理</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
+		</nav>
 	</header>
 
 	<main>
 		<h1>勤務者登録</h1>
 		<p>勤務者情報を入力してください。</p>
 
-		<form action="/medITrail/admin/empRegistCheck" th:action="@{/admin/empRegistCheck}" method="post">
+		<form th:action="@{/admin/empRegistCheck}" method="post">
 
 			<div>
 				<label for="empName">勤務者名</label>
-				<input type="text" id="empName" name="empName" required>
+				<input type="text" id="empName" name="empName"
+					th:value="${employeeInformationRegistrationForm?.empName}" required>
 			</div>
 
 
@@ -29,9 +42,11 @@
 				<label for="jobType">職種</label>
 				<select id="jobType" name="jobType" required>
 					<option value="">選択してください</option>
-					<option value="医師">医師</option>
-					<option value="看護師">看護師</option>
-					<option value="受付/医療事務">受付/医療事務</option>
+					<option value="医師" th:selected="${employeeInformationRegistrationForm?.jobType == '医師'}">医師</option>
+					<option value="看護師" th:selected="${employeeInformationRegistrationForm?.jobType == '看護師'}">看護師
+					</option>
+					<option value="受付/医療事務" th:selected="${employeeInformationRegistrationForm?.jobType == '受付/医療事務'}">
+						受付/医療事務</option>
 				</select>
 			</div>
 
@@ -41,9 +56,8 @@
 			</div>
 
 			<div>
-				<a href="empList.html" th:href="@{/admin/empList}">戻る</a>
-
-				<button type="submit">確認</button>
+				<button type="submit">確認する</button>
+				<a th:href="@{/admin/empList}">戻る</a>
 			</div>
 		</form>
 	</main>

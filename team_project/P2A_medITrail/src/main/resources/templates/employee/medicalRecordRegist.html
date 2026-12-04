@@ -3,49 +3,72 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>カルテ登録</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>カルテ登録 | medITrail</title>
 </head>
 
 <body>
+	<header>
+		<p>電子カルテ支援システム medITrail</p>
+		<nav aria-label="共通メニュー">
+			<ul>
+				<li>
+					<a th:href="@{/employee/empTop}">トップ</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/patientList}">患者管理</a>
+				</li>
+				<li>
+					<a th:href="@{/employee/operationGuide}">操作ガイド</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<h1>カルテ登録</h1>
 
-	<h1>カルテ登録</h1>
 
+		<form th:action="@{/employee/medicalRecordRegistCheck}" th:object="${medicalRecordCreationForm}" method="post">
 
-	<form th:action="@{/employee/medicalRecordRegistCheck}" th:object="${medicalRecordCreationForm}" method="post">
+			<input type="hidden" th:field="*{patId}">
+			<input type="hidden" th:field="*{questionnaireId}">
 
-		<input type="hidden" th:field="*{patId}">
-		<input type="hidden" th:field="*{questionnaireId}">
+			<label>診断内容</label>
+			<select id="categorySelect">
+				<option value="">カテゴリーを選択してください</option>
+				<option th:each="category : ${categoryList}" th:value="${category}" th:text="${category}">
+				</option>
+			</select>
+			<select id="fixedTextSelect">
+				<option value="">定型文を選択してください</option>
+				<option th:each="fixedText : ${fixedTextList}" th:value="${fixedText.fixedText}"
+					th:text="${fixedText.title}" th:data-category="${fixedText.category}">
+				</option>
+			</select>
+			<button type="button" id="addFixedTextButton">追加</button>
+			<textarea th:field="*{diagnosisDetails}"></textarea>
+			<br><br>
 
-		<label>診断内容</label>
-		<select id="categorySelect">
-			<option value="">カテゴリーを選択してください</option>
-			<option th:each="category : ${categoryList}" th:value="${category}" th:text="${category}">
-			</option>
-		</select>
-		<select id="fixedTextSelect">
-			<option value="">定型文を選択してください</option>
-			<option th:each="fixedText : ${fixedTextList}" th:value="${fixedText.fixedText}"
-				th:text="${fixedText.title}" th:data-category="${fixedText.category}">
-			</option>
-		</select>
-		<button type="button" id="addFixedTextButton">追加</button>
-		<textarea th:field="*{diagnosisDetails}"></textarea>
-		<br><br>
+			<label>処置内容</label>
+			<textarea th:field="*{treatmentDetails}"></textarea>
+			<br><br>
 
-		<label>処置内容</label>
-		<textarea th:field="*{treatmentDetails}"></textarea>
-		<br><br>
+			<label>処方内容</label>
+			<textarea th:field="*{prescriptionDetails}"></textarea>
+			<br><br>
 
-		<label>処方内容</label>
-		<textarea th:field="*{prescriptionDetails}"></textarea>
-		<br><br>
+			<label>備考</label>
+			<textarea th:field="*{remarks}"></textarea>
+			<br><br>
 
-		<label>備考</label>
-		<textarea th:field="*{remarks}"></textarea>
-		<br><br>
-
-		<button type="submit">確認する</button>
-	</form>
+			<button type="submit">確認する</button>
+		</form>
+	</main>
 	<script>
 		const categorySelect = document.getElementById("categorySelect");
 		const fixedTextSelect = document.getElementById("fixedTextSelect");

@@ -11,44 +11,48 @@
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
 		<nav aria-label="共通メニュー">
-			<a href="empList.html">勤務者管理</a>
-			<a href="../employee/operationGuide.html">操作ガイド</a>
+			<ul>
+				<li>
+					<a th:href="@{/admin/empList}" aria-current="page">勤務者管理</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
 		</nav>
-		<form action="/medITrail/logout" th:action="@{/logout}" method="post">
-			<button type="submit">ログアウト</button>
-		</form>
 	</header>
 
 	<main>
 		<h1>勤務者一覧</h1>
 		<p>
-			<a href="empRegist.html" th:href="@{/admin/empRegist}">勤務者を登録</a>
+			<a th:href="@{/admin/empRegist}">新規勤務者登録</a>
 		</p>
-		<!-- HTMLで直接開いたときの見本です。実行時は既存の勤務者一覧バインドを使用します。 -->
 		<table>
-			<caption>勤務者情報</caption>
-			<thead>
-				<tr>
-					<th scope="col">勤務者ID</th>
-					<th scope="col">勤務者名</th>
-					<th scope="col">職種</th>
-					<th scope="col">操作</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each="employee : ${employeeList}">
-					<td th:text="${employee.empId}">00000001</td>
-					<td>
-						<span th:text="${employee.empName}">サンプル勤務者</span>
-					</td>
-					<td th:text="${employee.jobType}">医師</td>
+		<caption>勤務者情報</caption>
+		<thead>
+			<tr>
+				<th scope="col">勤務者ID</th>
+				<th scope="col">勤務者名</th>
+				<th scope="col">職種</th>
+				<th scope="col">操作</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="employee : ${employeeList}">
+				<td th:text="${employee.empId}">00000001</td>
+				<td>
+					<span th:text="${employee.empName}">サンプル勤務者</span>
+				</td>
+				<td th:text="${employee.jobType}">医師</td>
 
-					<td>
-						<a th:href="@{/admin/empEdit(empId=${employee.empId})}">編集</a>
-						<a th:href="@{/admin/empDeleteCheck(empId=${employee.empId})}">削除</a>
-					</td>
-				</tr>
-			</tbody>
+				<td>
+					<a th:href="@{/admin/empEdit(empId=${employee.empId})}">編集する</a>
+					<a th:href="@{/admin/empDeleteCheck(empId=${employee.empId})}">削除する</a>
+				</td>
+			</tr>
+		</tbody>
 		</table>
 	</main>
 </body>
