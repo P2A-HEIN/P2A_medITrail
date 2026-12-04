@@ -11,16 +11,20 @@
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
 		<nav aria-label="共通メニュー">
-			<a th:href="@{/admin/empList}">勤務者管理</a>
-			<a href="../employee/operationGuide.html">操作ガイド</a>
+			<ul>
+				<li>
+					<a th:href="@{/admin/empList}">勤務者管理</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
 		</nav>
-		<form action="/medITrail/logout" th:action="@{/logout}" method="post">
-			<button type="submit">ログアウト</button>
-		</form>
 	</header>
 
 	<main>
-		<!-- 削除完了時の表示見本です。実際のデータ削除は行っていません。 -->
 		<h1>勤務者情報を削除しました</h1>
 		<p>
 			<span th:text="${empName}">サンプル勤務者</span>さんの勤務者情報を削除しました。

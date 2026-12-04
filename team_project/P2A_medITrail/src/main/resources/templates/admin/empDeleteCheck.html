@@ -11,14 +11,18 @@
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
 		<nav aria-label="共通メニュー">
-			<a th:href="@{/admin/empList}">勤務者管理</a>
-			<a href="../employee/operationGuide.html">操作ガイド</a>
+			<ul>
+				<li>
+					<a th:href="@{/admin/empList}">勤務者管理</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
 		</nav>
-		<form action="/medITrail/logout" th:action="@{/logout}" method="post">
-			<button type="submit">ログアウト</button>
-		</form>
 	</header>
-
 	<main>
 		<h1>勤務者情報の削除確認</h1>
 		<p>次の勤務者情報を削除します。内容を確認してください。</p>
@@ -27,7 +31,7 @@
 			<dd th:text="${employee.empName}">サンプル勤務者</dd>
 			<dt>職種</dt>
 			<dd th:text="${employee.jobType}">医師</dd>
-			<dt>ログインID</dt>
+			<dt>勤務者ID</dt>
 			<dd th:text="${employee.empId}">00000001</dd>
 		</dl>
 		<p>削除すると元に戻せません。</p>

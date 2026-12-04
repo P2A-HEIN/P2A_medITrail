@@ -11,36 +11,38 @@
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
 		<nav aria-label="共通メニュー">
-			<a th:href="@{/admin/empList}">勤務者管理</a>
-			<a href="../employee/operationGuide.html">操作ガイド</a>
+			<ul>
+				<li>
+					<a th:href="@{/admin/empList}">勤務者管理</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
 		</nav>
-		<form action="/medITrail/logout" th:action="@{/logout}" method="post">
-			<button type="submit">ログアウト</button>
-		</form>
 	</header>
-
 	<main>
 		<h1>勤務者情報を編集</h1>
 		<p>変更する内容を入力してください。</p>
-		<!-- 表示確認用の見本です。対象勤務者の取得と保存は連携時に設定します。 -->
 		<form th:action="@{/admin/empEditCheck}" method="post">
 			<input type="hidden" name="empId" th:value="${employee.empId}">
 			<div>
-				<label for="empName">氏名（必須）</label>
+				<label for="empName">勤務者名</label>
 				<input type="text" id="empName" name="empName" th:value="${employee.empName}" autocomplete="name"
 					required>
 			</div>
 
 			<div>
-				<label for="jobType">職種（必須）</label>
+				<label for="jobType">職種</label>
 				<select id="jobType" name="jobType" required>
 					<option value="">選択してください</option>
 					<option value="医師" th:selected="${employee.jobType == '医師'}">医師</option>
 					<option value="看護師" th:selected="${employee.jobType == '看護師'}">看護師</option>
-					<option value="受付・医療事務" th:selected="${employee.jobType == '受付・医療事務'}">受付・医療事務</option>
+					<option value="受付/医療事務" th:selected="${employee.jobType == '受付/医療事務'}">受付/医療事務</option>
 				</select>
 			</div>
-			<!-- 表示確認用の遷移です。入力値の受け渡しと送信時の検証は後で設定します。 -->
 			<p>
 				<button type="submit">確認する</button>
 				<a th:href="@{/admin/empList}">戻る</a>

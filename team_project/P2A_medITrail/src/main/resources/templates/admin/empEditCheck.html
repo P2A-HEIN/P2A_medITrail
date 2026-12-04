@@ -11,18 +11,22 @@
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
 		<nav aria-label="共通メニュー">
-			<a th:href="@{/admin/empList}">勤務者管理</a>
-			<a href="../employee/operationGuide.html">操作ガイド</a>
+			<ul>
+				<li>
+					<a th:href="@{/admin/empList}">勤務者管理</a>
+				</li>
+				<li>
+					<form th:action="@{/logout}" method="post">
+						<button type="submit">ログアウト</button>
+					</form>
+				</li>
+			</ul>
 		</nav>
-		<form action="/medITrail/logout" th:action="@{/logout}" method="post">
-			<button type="submit">ログアウト</button>
-		</form>
 	</header>
 
 	<main>
 		<h1>変更内容の確認</h1>
-		<p>内容をご確認のうえ、よろしければ保存に進んでください。</p>
-		<!-- 値は表示確認用のサンプルです。入力内容との連携は後で行います。 -->
+		<p>入力内容を確認し、更新ボタンを押してください。</p>
 		<dl>
 			<dt>勤務者名</dt>
 			<dd th:text="${empName}">サンプル勤務者</dd>
@@ -30,7 +34,6 @@
 			<dt>職種</dt>
 			<dd th:text="${jobType}">医師</dd>
 		</dl>
-		<!-- 表示確認用の遷移です。ここではデータベースを更新しません。 -->
 		<form th:action="@{/admin/empEditCompletion}" method="post">
 
 			<input type="hidden" name="empId" th:value="${empId}">
@@ -38,8 +41,8 @@
 			<input type="hidden" name="jobType" th:value="${jobType}">
 
 			<p>
-				<button type="submit">この内容で保存する</button>
-				<a th:href="@{/admin/empEdit(empId=${empId})}">戻る</a>
+				<button type="submit">更新する</button>
+				<button type="submit" th:formaction="@{/admin/empEdit/back}">戻る</button>
 			</p>
 		</form>
 	</main>

@@ -57,7 +57,7 @@ public class EmployeeInformationEditController {
 
 		if (!jobType.equals("医師")
 				&& !jobType.equals("看護師")
-				&& !jobType.equals("受付・医療事務")) {
+				&& !jobType.equals("受付/医療事務")) {
 			return "redirect:/admin/empEdit?empId=" + empId;
 		}
 
@@ -68,54 +68,68 @@ public class EmployeeInformationEditController {
 		return "admin/empEditCheck";
 	}
 
-	@RequestMapping(path = "/admin/empEditCompletion", method = RequestMethod.POST)
-	public String employeeInformationEditCompletion(
-			Integer empId, String empName, String jobType, HttpSession session, Model model) {
+	@RequestMapping(path = "/admin/empEdit/back", method = RequestMethod.POST)
+	public String employeeInformationEditBack(
+			Integer empId, String empName, String jobType,
+			HttpSession session, Model model) {
 
-		// ログイン中の病院IDを取得
 		Integer hosId = (Integer) session.getAttribute("hosId");
 
-		// 編集対象の勤務者を取得
-		Employee employee = employeeRepository.findByEmpIdAndHosIdAndDeleteFlag(empId, hosId, 0);
+		Employee employee = employeeRepository
+				.findByEmpIdAndHosIdAndDeleteFlag(empId, hosId, 0);
 
-		// 勤務者が存在しない場合
 		if (employee == null) {
 			return "redirect:/admin/empList";
 		}
 
-		// 勤務者名の未入力チェック
+		Employee inputEmployee = new Employee();
+
+		inputEmployee.setEmpId(empId);
+		inputEmployee.setEmpName(empName);
+		inputEmployee.setJobType(jobType);
+
+		model.addAttribute("employee", inputEmployee);
+
+		return "admin/empEdit";
+	}
+
+	@RequestMapping(path = "/admin/empEditCompletion", method = RequestMethod.POST)
+	public String employeeInformationEditCompletion(
+			Integer empId, String empName, String jobType, HttpSession session, Model model) {
+
+		Integer hosId = (Integer) session.getAttribute("hosId");
+
+		Employee employee = employeeRepository.findByEmpIdAndHosIdAndDeleteFlag(empId, hosId, 0);
+
+		if (employee == null) {
+			return "redirect:/admin/empList";
+		}
+
 		if (empName == null || empName.isBlank()) {
 			return "redirect:/admin/empEdit?empId=" + empId;
 		}
 
-		// 勤務者名のバイト数チェック
 		if (empName.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 100) {
 			return "redirect:/admin/empEdit?empId=" + empId;
 		}
 
-		// 職種の未入力チェック
 		if (jobType == null || jobType.isBlank()) {
 			return "redirect:/admin/empEdit?empId=" + empId;
 		}
 
-		// 職種の選択肢チェック
 		if (!jobType.equals("医師")
 				&& !jobType.equals("看護師")
-				&& !jobType.equals("受付・医療事務")) {
+				&& !jobType.equals("受付/医療事務")) {
 			return "redirect:/admin/empEdit?empId=" + empId;
 		}
 
-		// 勤務者情報を変更
 		employee.setEmpName(empName);
 		employee.setJobType(jobType);
 
-		// データベースに保存
 		employeeRepository.save(employee);
-		
-		// 編集した勤務者名を画面に渡す
+
 		model.addAttribute("empName", empName);
-		
-		// 編集完了画面へ
+
 		return "admin/empEditCompletion";
 	}
 
