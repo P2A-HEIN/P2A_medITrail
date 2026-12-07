@@ -10,7 +10,12 @@
 <body>
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
+		<div class="login-user-info">
+			<span th:text="${session.loginUserName}"></span>
+			<span th:text="${session.loginJobType}"></span>
+		</div>
 		<nav aria-label="共通メニュー">
+
 			<ul>
 				<li>
 					<a th:href="@{/admin/empList}" aria-current="page">勤務者管理</a>
@@ -30,29 +35,29 @@
 			<a th:href="@{/admin/empRegist}">新規勤務者登録</a>
 		</p>
 		<table>
-		<caption>勤務者情報</caption>
-		<thead>
-			<tr>
-				<th scope="col">勤務者ID</th>
-				<th scope="col">勤務者名</th>
-				<th scope="col">職種</th>
-				<th scope="col">操作</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr th:each="employee : ${employeeList}">
-				<td th:text="${employee.empId}">00000001</td>
-				<td>
-					<span th:text="${employee.empName}">サンプル勤務者</span>
-				</td>
-				<td th:text="${employee.jobType}">医師</td>
+			<caption>勤務者情報</caption>
+			<thead>
+				<tr>
+					<th scope="col">勤務者ID</th>
+					<th scope="col">勤務者名</th>
+					<th scope="col">職種</th>
+					<th scope="col">操作</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="employee : ${employeeList}">
+					<td th:text="${employee.empId}">00000001</td>
+					<td>
+						<span th:text="${employee.empName}">サンプル勤務者</span>
+					</td>
+					<td th:text="${employee.jobType}">医師</td>
 
-				<td>
-					<a th:href="@{/admin/empEdit(empId=${employee.empId})}">編集する</a>
-					<a th:href="@{/admin/empDeleteCheck(empId=${employee.empId})}">削除する</a>
-				</td>
-			</tr>
-		</tbody>
+					<td>
+						<a th:href="@{/admin/empEdit(empId=${employee.empId})}">編集する</a>
+						<a th:href="@{/admin/empDeleteCheck(empId=${employee.empId})}">削除する</a>
+					</td>
+				</tr>
+			</tbody>
 		</table>
 	</main>
 </body>

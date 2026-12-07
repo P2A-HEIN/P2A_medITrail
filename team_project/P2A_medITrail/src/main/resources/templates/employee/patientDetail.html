@@ -10,7 +10,13 @@
 <body>
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
+		<div class="login-user-info">
+			<span th:text="${session.loginUserName}"></span>
+			<span th:text="${session.loginJobType}"></span>
+		</div>
 		<nav aria-label="共通メニュー">
+
+
 			<ul>
 				<li>
 					<a th:href="@{/employee/empTop}">トップ</a>
@@ -47,10 +53,10 @@
 			</dl>
 			<div>
 				<a th:href="@{/employee/patientEdit(patId=${patient.patId})}">患者情報を編集する</a>
-			<form th:action="@{/employee/patientDeleteCheck}" method="post">
-				<input type="hidden" name="patId" th:value="${patient.patId}">
-				<button type="submit">患者情報を削除する</button>
-			</form>
+				<form th:action="@{/employee/patientDeleteCheck}" method="post">
+					<input type="hidden" name="patId" th:value="${patient.patId}">
+					<button type="submit">患者情報を削除する</button>
+				</form>
 			</div>
 		</section>
 
@@ -72,6 +78,50 @@
 				<p th:text="${questionnaire.aiSummary}" style="white-space: pre-wrap;">
 					AI要約がここに表示されます。
 				</p>
+
+				<details class="questionnaire-original">
+					<summary>問診票の原文を表示する</summary>
+
+					<dl style="white-space: pre-wrap;">
+						<dt>症状</dt>
+						<dd th:text="${questionnaire.symptoms ?: '記録なし'}">鼻水</dd>
+
+						<dt>症状の詳細</dt>
+						<dd th:text="${questionnaire.symptomsDetail ?: '記録なし'}">朝方に症状が強い</dd>
+
+						<dt>発症時期</dt>
+						<dd th:text="${questionnaire.onsetPeriod ?: '記録なし'}">2～3日前から</dd>
+
+						<dt>発症日</dt>
+						<dd
+							th:text="${questionnaire.onsetDate != null ? #dates.format(questionnaire.onsetDate, 'yyyy-MM-dd') : '記録なし'}">
+							2026-12-04</dd>
+
+						<dt>アレルギーの有無</dt>
+						<dd th:text="${questionnaire.allergyStatus ?: '記録なし'}">あり</dd>
+
+						<dt>アレルギーの詳細</dt>
+						<dd th:text="${questionnaire.allergy ?: '記録なし'}">花粉</dd>
+
+						<dt>服用薬の有無</dt>
+						<dd th:text="${questionnaire.medicationsStatus ?: '記録なし'}">なし</dd>
+
+						<dt>服用中の薬</dt>
+						<dd th:text="${questionnaire.takingMedications ?: '記録なし'}">記録なし</dd>
+
+						<dt>既往歴の有無</dt>
+						<dd th:text="${questionnaire.medicalHistoryStatus ?: '記録なし'}">なし</dd>
+
+						<dt>既往歴の詳細</dt>
+						<dd th:text="${questionnaire.medicalHistory ?: '記録なし'}">記録なし</dd>
+
+						<dt>家族歴</dt>
+						<dd th:text="${questionnaire.familyHistory ?: '記録なし'}">記録なし</dd>
+
+						<dt>その他</dt>
+						<dd th:text="${questionnaire.others ?: '記録なし'}">記録なし</dd>
+					</dl>
+				</details>
 
 				<hr>
 			</div>

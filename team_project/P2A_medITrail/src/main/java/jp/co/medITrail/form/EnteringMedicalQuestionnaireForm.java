@@ -6,95 +6,136 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 public class EnteringMedicalQuestionnaireForm {
 
-    private String symptoms;
+	private String symptoms;
 
-    private String symptomsDetail;
-    
-    private Integer patId;
+	private String symptomsDetail;
 
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private Date onsetDate;
+	private Integer patId;
 
-    private String allergy;
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private Date onsetDate;
 
-    private String takingMedications;
+	private String allergy;
 
-    private String medicalHistory;
+	private String takingMedications;
 
-    private String familyHistory;
+	private String medicalHistory;
 
-    private String others;
+	private String familyHistory;
 
-    public String getSymptoms() {
-        return symptoms;
-    }
+	private String others;
 
-    public void setSymptoms(String symptoms) {
-        this.symptoms = symptoms;
-    }
+	private String onsetPeriod;
+	
+	private String allergyStatus;
+	
+	private String medicationsStatus;
+	
+	private String medicalHistoryStatus;
+	
 
-    public String getSymptomsDetail() {
-        return symptomsDetail;
-    }
+	public String getOnsetPeriod() {
+		return onsetPeriod;
+	}
 
-    public void setSymptomsDetail(String symptomsDetail) {
-        this.symptomsDetail = symptomsDetail;
-    }
-    
-    public Integer getPatId() {
-        return patId;
-    }
+	public void setOnsetPeriod(String onsetPeriod) {
+		this.onsetPeriod = onsetPeriod;
+	}
 
-    public void setPatId(Integer patId) {
-        this.patId = patId;
-    }
+	public String getAllergyStatus() {
+		return allergyStatus;
+	}
 
-    public Date getOnsetDate() {
-        return onsetDate;
-    }
+	public void setAllergyStatus(String allergyStatus) {
+		this.allergyStatus = allergyStatus;
+	}
 
-    public void setOnsetDate(Date onsetDate) {
-        this.onsetDate = onsetDate;
-    }
+	public String getMedicationsStatus() {
+		return medicationsStatus;
+	}
 
-    public String getAllergy() {
-        return allergy;
-    }
+	public void setMedicationsStatus(String medicationsStatus) {
+		this.medicationsStatus = medicationsStatus;
+	}
 
-    public void setAllergy(String allergy) {
-        this.allergy = allergy;
-    }
+	public String getMedicalHistoryStatus() {
+		return medicalHistoryStatus;
+	}
 
-    public String getTakingMedications() {
-        return takingMedications;
-    }
+	public void setMedicalHistoryStatus(String medicalHistoryStatus) {
+		this.medicalHistoryStatus = medicalHistoryStatus;
+	}
 
-    public void setTakingMedications(String takingMedications) {
-        this.takingMedications = takingMedications;
-    }
+	public String getSymptoms() {
+		return symptoms;
+	}
 
-    public String getMedicalHistory() {
-        return medicalHistory;
-    }
+	public void setSymptoms(String symptoms) {
+		this.symptoms = symptoms;
+	}
 
-    public void setMedicalHistory(String medicalHistory) {
-        this.medicalHistory = medicalHistory;
-    }
+	public String getSymptomsDetail() {
+		return symptomsDetail;
+	}
 
-    public String getFamilyHistory() {
-        return familyHistory;
-    }
+	public void setSymptomsDetail(String symptomsDetail) {
+		this.symptomsDetail = symptomsDetail;
+	}
 
-    public void setFamilyHistory(String familyHistory) {
-        this.familyHistory = familyHistory;
-    }
+	public Integer getPatId() {
+		return patId;
+	}
 
-    public String getOthers() {
-        return others;
-    }
+	public void setPatId(Integer patId) {
+		this.patId = patId;
+	}
 
-    public void setOthers(String others) {
-        this.others = others;
-    }
+	public Date getOnsetDate() {
+		return onsetDate;
+	}
+
+	public void setOnsetDate(Date onsetDate) {
+		this.onsetDate = onsetDate;
+	}
+
+	public String getAllergy() {
+		return allergy;
+	}
+
+	public void setAllergy(String allergy) {
+		this.allergy = allergy;
+	}
+
+	public String getTakingMedications() {
+		return takingMedications;
+	}
+
+	public void setTakingMedications(String takingMedications) {
+		this.takingMedications = takingMedications;
+	}
+
+	public String getMedicalHistory() {
+		return medicalHistory;
+	}
+
+	public void setMedicalHistory(String medicalHistory) {
+		this.medicalHistory = medicalHistory;
+	}
+
+	public String getFamilyHistory() {
+		return familyHistory;
+	}
+
+	public void setFamilyHistory(String familyHistory) {
+		this.familyHistory = familyHistory;
+	}
+
+	public String getOthers() {
+		return others;
+	}
+
+	public void setOthers(String others) {
+		this.others = others;
+	}
 
 }

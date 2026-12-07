@@ -10,7 +10,18 @@
 <body>
 	<header>
 		<p>電子カルテ支援システム medITrail</p>
+		<div class="login-user-info">
+			<span th:text="${session.loginUserName}"></span>
+			<span th:text="${session.loginJobType}"></span>
+		</div>
 		<nav aria-label="共通メニュー">
+
+
+
+			<div class="login-user-info">
+				<span th:text="${session.loginUserName}"></span>
+				<span th:text="${session.loginJobType}"></span>
+			</div>
 			<ul>
 				<li>
 					<a th:href="@{/employee/empTop}">トップ</a>

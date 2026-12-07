@@ -37,6 +37,8 @@ public class LoginController {
 			session.removeAttribute("empId");
 			session.setAttribute("hosId", hosId);
 			session.setAttribute("role", "admin");
+			session.setAttribute("loginUserName", admin.getAdminName());
+			session.setAttribute("loginJobType", "管理者");
 			return "redirect:/admin/empList";
 		}
 
@@ -47,6 +49,8 @@ public class LoginController {
 			session.setAttribute("hosId", hosId);
 			session.setAttribute("empId", employee.getEmpId());
 			session.setAttribute("role", "employee");
+			session.setAttribute("loginUserName", employee.getEmpName());
+			session.setAttribute("loginJobType", employee.getJobType());
 			return "redirect:/employee/empTop";
 		}
 

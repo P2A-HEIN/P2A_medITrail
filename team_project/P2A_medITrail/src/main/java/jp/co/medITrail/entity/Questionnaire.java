@@ -47,8 +47,52 @@ public class Questionnaire {
 
     @Column(name = "input_date")
     private Date inputDate;
+    
+    @Column(name = "onset_period")
+    private String onsetPeriod;
 
-    public Integer getQuestionnaireId() {
+    @Column(name = "allergy_status")
+    private String allergyStatus;
+
+    @Column(name = "medications_status")
+    private String medicationsStatus;
+
+    @Column(name = "medical_history_status")
+    private String medicalHistoryStatus;
+
+    public String getOnsetPeriod() {
+		return onsetPeriod;
+	}
+
+	public void setOnsetPeriod(String onsetPeriod) {
+		this.onsetPeriod = onsetPeriod;
+	}
+
+	public String getAllergyStatus() {
+		return allergyStatus;
+	}
+
+	public void setAllergyStatus(String allergyStatus) {
+		this.allergyStatus = allergyStatus;
+	}
+
+	public String getMedicationsStatus() {
+		return medicationsStatus;
+	}
+
+	public void setMedicationsStatus(String medicationsStatus) {
+		this.medicationsStatus = medicationsStatus;
+	}
+
+	public String getMedicalHistoryStatus() {
+		return medicalHistoryStatus;
+	}
+
+	public void setMedicalHistoryStatus(String medicalHistoryStatus) {
+		this.medicalHistoryStatus = medicalHistoryStatus;
+	}
+
+	public Integer getQuestionnaireId() {
         return questionnaireId;
     }
 

@@ -54,14 +54,23 @@ public class EnteringMedicalQuestionnaireController {
 		questionnaire.setFamilyHistory(form.getFamilyHistory());
 		questionnaire.setOthers(form.getOthers());
 
+		questionnaire.setOnsetPeriod(form.getOnsetPeriod());
+		questionnaire.setAllergyStatus(form.getAllergyStatus());
+		questionnaire.setMedicationsStatus(form.getMedicationsStatus());
+		questionnaire.setMedicalHistoryStatus(form.getMedicalHistoryStatus());
+
 		questionnaire.setInputDate(new Date());
 
 		String questionnaireText = "症状：" + form.getSymptoms()
 				+ "\n症状の詳細：" + form.getSymptomsDetail()
+				+ "\n発症時期：" + form.getOnsetPeriod()
 				+ "\n発症日：" + form.getOnsetDate()
-				+ "\nアレルギー：" + form.getAllergy()
+				+ "\nアレルギーの有無：" + form.getAllergyStatus()
+				+ "\nアレルギーの詳細：" + form.getAllergy()
+				+ "\n服用薬の有無：" + form.getMedicationsStatus()
 				+ "\n服用中の薬：" + form.getTakingMedications()
-				+ "\n既往歴：" + form.getMedicalHistory()
+				+ "\n既往歴の有無：" + form.getMedicalHistoryStatus()
+				+ "\n既往歴の詳細：" + form.getMedicalHistory()
 				+ "\n家族歴：" + form.getFamilyHistory()
 				+ "\nその他：" + form.getOthers();
 
