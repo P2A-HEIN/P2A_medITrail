@@ -1,0 +1,98 @@
+@charset "UTF-8";
+
+.site-header {
+	background: var(--gradient-header);
+	padding: var(--spacing-md) var(--spacing-lg);
+	box-shadow: var(--shadow-header);
+}
+
+/* ヘッダー上段 */
+.header-top {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--spacing-md);
+	max-width: var(--content-max-width);
+	margin: 0 auto;
+}
+
+/* システム名 */
+.system-name {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.4;
+}
+
+.system-name>span:first-child {
+	font-size: var(--font-size-small);
+}
+
+.system-logo {
+	font-size: var(--font-size-logo);
+	font-weight: bold;
+	letter-spacing: 1px;
+}
+
+/* ログイン情報 */
+.login-user-info {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--spacing-sm);
+	margin-left: auto;
+	font-weight: bold;
+}
+
+/* 職種表示 */
+.login-user-info>span:last-child {
+	padding: var(--spacing-xs) var(--spacing-sm);
+	background: var(--color-header-button);
+	border-radius: var(--radius-sm);
+	font-size: var(--font-size-small);
+}
+
+.site-header nav {
+	max-width: var(--content-max-width);
+	margin: var(--spacing-md) auto 0;
+}
+
+.site-header nav ul {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--spacing-sm);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ログアウトを右側に配置 */
+.site-header nav li:last-child {
+	margin-left: auto;
+}
+
+.site-header form {
+	margin: 0;
+}
+
+/* 現在表示中のページ */
+.site-header nav a[aria-current="page"] {
+	background: var(--color-white);
+	font-weight: bold;
+	box-shadow: inset 0 -3px 0 var(--color-focus);
+}
+
+/* 画面幅が狭い場合 */
+@media (max-width: 768px) {
+	.site-header {
+		padding: var(--spacing-md);
+	}
+
+	.login-user-info {
+		margin-left: 0;
+	}
+
+	.site-header nav li:last-child {
+		margin-left: 0;
+	}
+}

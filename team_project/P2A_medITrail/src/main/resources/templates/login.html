@@ -1,39 +1,37 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>ログイン | medITrail</title>
-</head>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout :: layout('ログイン',~{common/header :: simple-header},~{::main},'/css/login.css')}">
 
 <body>
-	<header>
-		<p>電子カルテ支援システム medITrail</p>
-	</header>
+	<main class="login-container">
+		<section class="card login-card">
 
-	<main>
-		<h1>ログイン</h1>
+			<h1>ログイン</h1>
 
-		<form th:action="@{/login}" method="post">
+			<form th:action="@{/login}" method="post">
 
-			<div>
-				<label for="hosId">病院ID</label>
-				<input type="text" id="hosId" name="hosId" inputmode="numeric" required>
-			</div>
+				<div class="form-group">
+					<label for="hosId" class="form-label">病院ID</label>
+					<input type="text" id="hosId" name="hosId" inputmode="numeric" required>
+				</div>
 
-			<div>
-				<label for="userId">ユーザーID</label>
-				<input type="text" id="userId" name="userId" inputmode="numeric" autocomplete="username" required>
-			</div>
+				<div class="form-group">
+					<label for="userId" class="form-label">ユーザーID</label>
+					<input type="text" id="userId" name="userId" inputmode="numeric" autocomplete="username" required>
+				</div>
 
-			<div>
-				<label for="password">パスワード</label>
-				<input type="password" id="password" name="password" autocomplete="current-password" required>
-			</div>
+				<div class="form-group">
+					<label for="password" class="form-label">パスワード</label>
+					<input type="password" id="password" name="password" autocomplete="current-password" required>
+				</div>
 
-			<button type="submit">ログイン</button>
-		</form>
+				<div class="form-actions">
+					<button type="submit" class="btn btn-primary">ログイン</button>
+				</div>
+
+			</form>
+
+		</section>
 	</main>
 </body>
 

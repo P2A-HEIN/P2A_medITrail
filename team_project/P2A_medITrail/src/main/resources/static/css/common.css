@@ -1,0 +1,149 @@
+@charset "UTF-8";
+
+/*共通変数*/
+
+:root {
+	/* 基本カラー */
+	--color-white: #ffffff;
+	--color-primary: #81cde5;
+	--color-primary-hover: #60b8d4;
+	--color-secondary: #c9e6a3;
+	--color-secondary-hover: #b4d98a;
+
+	/* 背景・文字・枠線 */
+	--color-background: #f3fafc;
+	--color-surface: #ffffff;
+	--color-text: #263b45;
+	--color-text-muted: #526873;
+	--color-border: #b8cdd5;
+
+	/* 削除・エラー */
+	--color-danger: #b84040;
+	--color-danger-background: #fff0f0;
+
+	/* グラデーション */
+	--gradient-header: linear-gradient(110deg,
+			var(--color-primary),
+			var(--color-secondary));
+
+	--gradient-background: linear-gradient(145deg,
+			#edf8fc,
+			#f5faee);
+
+	/* 文字サイズ */
+	--font-size-base: 16px;
+	--font-size-title: 28px;
+	--font-size-heading: 20px;
+	--font-size-small: 14px;
+
+	/* 余白 */
+	--spacing-xs: 4px;
+	--spacing-sm: 8px;
+	--spacing-md: 16px;
+	--spacing-lg: 24px;
+	--spacing-xl: 32px;
+
+	/* 角丸 */
+	--radius-sm: 6px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+
+	/* レイアウト */
+	--content-max-width: 1200px;
+	--control-min-height: 44px;
+
+	/* 影 */
+	--shadow-card: 0 3px 12px rgba(38, 59, 69, 0.08);
+
+	/* ヘッダー・操作ボタン */
+	--color-header-button: rgba(255, 255, 255, 0.65);
+	--color-header-button-hover: #ffffff;
+	--color-focus: #276478;
+	--color-danger-hover: #ffe0e0;
+
+	--font-size-logo: 28px;
+	--shadow-header: 0 2px 8px rgba(38, 59, 69, 0.12);
+
+	/* テーブル */
+	--color-table-header: #dceff5;
+	--color-table-stripe: #f7fafb;
+	--color-table-hover: #edf6f9;
+}
+
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: var(--font-size-base);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: "Meiryo", "Hiragino Kaku Gothic ProN",
+		sans-serif;
+	color: var(--color-text);
+	background-color: var(--color-background);
+	background-image: var(--gradient-background);
+	line-height: 1.6;
+}
+
+/* フォームの文字設定を統一 */
+input,
+select,
+textarea,
+button {
+	font: inherit;
+}
+
+/* キーボード操作時のフォーカス表示 */
+:focus-visible {
+	outline: 3px solid var(--color-focus);
+	outline-offset: 3px;
+}
+
+main {
+	width: 100%;
+	max-width: var(--content-max-width);
+	margin: 0 auto;
+	padding: var(--spacing-lg);
+	overflow-wrap: anywhere;
+}
+
+/* 画面タイトル */
+h1 {
+	margin: 0 0 var(--spacing-lg);
+	font-size: var(--font-size-title);
+	line-height: 1.4;
+}
+
+/* セクション見出し */
+h2 {
+	margin: 0 0 var(--spacing-md);
+	font-size: var(--font-size-heading);
+	line-height: 1.4;
+}
+
+h3 {
+	font-size: 18px;
+}
+
+/* タブレット・スマートフォン対応 */
+@media (max-width: 768px) {
+	main {
+		padding: var(--spacing-md);
+	}
+
+	h1 {
+		font-size: 24px;
+	}
+}
+
+
+
+
+

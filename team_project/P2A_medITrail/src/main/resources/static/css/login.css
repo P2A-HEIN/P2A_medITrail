@@ -1,0 +1,32 @@
+@charset "UTF-8";
+
+.login-container {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	padding-top: 64px;
+}
+
+.login-card {
+	width: 100%;
+	max-width: 440px;
+	padding: var(--spacing-xl);
+}
+
+.login-card h1 {
+	text-align: center;
+}
+
+.login-card .form-actions button {
+	width: 100%;
+}
+
+@media (max-width: 768px) {
+	.login-container {
+		padding-top: var(--spacing-xl);
+	}
+
+	.login-card {
+		padding: var(--spacing-lg);
+	}
+}

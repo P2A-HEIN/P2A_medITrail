@@ -1,46 +1,32 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>勤務者トップ | medITrail</title>
-</head>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout :: layout('勤務者トップ',~{common/header :: employee-top-header},~{::main},'/css/empTop.css')}">
 
 <body>
-
-	<header>
-		<p>電子カルテ支援システム medITrail</p>
-		<div class="login-user-info">
-			<span th:text="${session.loginUserName}"></span>
-			<span th:text="${session.loginJobType}"></span>
-		</div>
-		<nav aria-label="共通メニュー">
-
-			<form th:action="@{/logout}" method="post">
-				<button type="submit">ログアウト</button>
-			</form>
-	</header>
-
 	<main>
+
 		<h1>勤務者トップ</h1>
 
 		<h2>メニュー</h2>
 
-		<ul>
-			<li>
-				<a th:href="@{/employee/patientList}">患者一覧</a>
-			</li>
+		<div class="top-menu">
 
-			<li>
-				<a th:href="@{/employee/operationGuide}">操作ガイド</a>
-			</li>
+			<a th:href="@{/employee/patientList}" class="menu-card">
+				<span class="menu-title">患者一覧</span>
+				<span class="menu-description">患者情報やカルテの確認・管理</span>
+			</a>
 
-			<li>
-				<a th:href="@{/patient/patientSelection}">問診票</a>
-			</li>
+			<a th:href="@{/employee/operationGuide}" class="menu-card">
+				<span class="menu-title">操作ガイド</span>
+				<span class="menu-description">システムの操作方法を確認</span>
+			</a>
 
-		</ul>
+			<a th:href="@{/patient/patientSelection}" class="menu-card">
+				<span class="menu-title">問診票</span>
+				<span class="menu-description">患者の問診票を入力</span>
+			</a>
+
+		</div>
 
 	</main>
 </body>

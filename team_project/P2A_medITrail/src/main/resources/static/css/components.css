@@ -1,0 +1,449 @@
+@charset "UTF-8";
+
+.btn,
+button,
+.site-header nav a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: var(--control-min-height);
+	padding: var(--spacing-sm) var(--spacing-md);
+
+	font: inherit;
+	font-weight: bold;
+	line-height: 1.4;
+	text-align: center;
+	text-decoration: none;
+
+	color: var(--color-text);
+	background: var(--color-primary);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+
+	cursor: pointer;
+}
+
+.btn:hover,
+button:hover {
+	background: var(--color-primary-hover);
+}
+
+/* メイン操作 */
+.btn-primary {
+	background: var(--color-primary);
+}
+
+.btn-primary:hover {
+	background: var(--color-primary-hover);
+}
+
+/* 登録・確定操作 */
+.btn-success {
+	background: var(--color-secondary);
+}
+
+.btn-success:hover {
+	background: var(--color-secondary-hover);
+}
+
+/* 戻る操作 */
+.btn-secondary {
+	background: var(--color-white);
+}
+
+.btn-secondary:hover {
+	background: var(--color-background);
+}
+
+/* 削除操作 */
+.btn-danger {
+	color: var(--color-danger);
+	background: var(--color-danger-background);
+	border-color: var(--color-danger);
+}
+
+.btn-danger:hover {
+	background: var(--color-danger-hover);
+}
+
+/* ヘッダー内のボタン */
+.site-header nav a,
+.btn-logout {
+	background: var(--color-header-button);
+}
+
+.site-header nav a:hover,
+.btn-logout:hover {
+	background: var(--color-header-button-hover);
+}
+
+/* 操作できないボタン */
+button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.card {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-card);
+	padding: var(--spacing-lg);
+	margin-bottom: var(--spacing-lg);
+}
+
+/* カード内の見出し */
+.card h2 {
+	padding-left: var(--spacing-sm);
+	border-left: 5px solid var(--color-primary);
+}
+
+/* カード内の最後の要素 */
+.card> :last-child {
+	margin-bottom: 0;
+}
+
+/* カードの見出しと操作ボタンの配置 */
+.card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--spacing-md);
+	margin-bottom: var(--spacing-md);
+}
+
+.card-header h2 {
+	margin: 0;
+}
+
+/* 補足説明 */
+.description {
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+/* 改行を維持する文章 */
+.text-content {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+
+.form-group {
+	margin-bottom: var(--spacing-lg);
+}
+
+/* 入力項目名 */
+.form-label {
+	display: block;
+	margin-bottom: var(--spacing-sm);
+	font-weight: bold;
+}
+
+/* テキスト入力・選択欄 */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+	width: 100%;
+	min-height: var(--control-min-height);
+	padding: var(--spacing-sm) var(--spacing-md);
+
+	color: var(--color-text);
+	background: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+/* 複数行入力 */
+textarea {
+	min-height: 120px;
+	line-height: 1.6;
+	resize: vertical;
+}
+
+/* 入力中の表示 */
+input:focus,
+select:focus,
+textarea:focus {
+	border-color: var(--color-focus);
+}
+
+/* プレースホルダー */
+input::placeholder,
+textarea::placeholder {
+	color: var(--color-text-muted);
+}
+
+/* 入力不可の項目 */
+input:disabled,
+select:disabled,
+textarea:disabled {
+	background: var(--color-background);
+	cursor: not-allowed;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--color-focus);
+	flex-shrink: 0;
+	cursor: pointer;
+}
+
+/* 選択項目の配置 */
+.choice-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing-sm);
+}
+
+/* 個別の選択項目 */
+.choice-item {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+
+	min-height: var(--control-min-height);
+	padding: var(--spacing-sm) var(--spacing-md);
+
+	background: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	cursor: pointer;
+}
+
+.choice-item:hover {
+	background: var(--color-background);
+}
+
+/* 選択項目のグループ */
+fieldset {
+	min-width: 0;
+	margin: 0 0 var(--spacing-lg);
+	padding: 0;
+	border: none;
+}
+
+legend {
+	margin-bottom: var(--spacing-sm);
+	font-weight: bold;
+}
+
+.form-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: var(--spacing-md);
+	margin-top: var(--spacing-xl);
+}
+
+/* フォームの横幅 */
+.form-container {
+	width: 100%;
+	max-width: 800px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* 画面幅が狭い場合 */
+@media (max-width: 768px) {
+	.card {
+		padding: var(--spacing-md);
+	}
+
+	.form-actions>.btn,
+	.form-actions>button {
+		width: 100%;
+	}
+}
+
+
+.table-container {
+	width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--color-white);
+}
+
+caption {
+	padding: var(--spacing-md);
+	font-weight: bold;
+	text-align: left;
+}
+
+/* テーブルの見出し */
+thead th {
+	background: var(--color-table-header);
+	font-weight: bold;
+	white-space: nowrap;
+}
+
+/* セルの基本設定 */
+th,
+td {
+	padding: var(--spacing-md);
+	border-bottom: 1px solid var(--color-border);
+	text-align: left;
+	vertical-align: middle;
+}
+
+/* 最終行の下線を削除 */
+tbody tr:last-child td {
+	border-bottom: none;
+}
+
+/* 1行おきに背景色を変更 */
+tbody tr:nth-child(even) {
+	background: var(--color-table-stripe);
+}
+
+/* マウスを合わせた行を強調 */
+tbody tr:hover {
+	background: var(--color-table-hover);
+}
+
+/* テーブル内の操作ボタン */
+.table-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--spacing-sm);
+}
+
+/* データが存在しない場合 */
+.empty-message {
+	padding: var(--spacing-xl);
+	color: var(--color-text-muted);
+	text-align: center;
+}
+
+
+.search-form {
+	margin-bottom: var(--spacing-lg);
+}
+
+.search-controls {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--spacing-sm);
+}
+
+.search-controls input {
+	flex: 1;
+	width: auto;
+	min-width: 0;
+}
+
+.search-controls button {
+	flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+	.search-controls {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.search-controls input {
+		width: 100%;
+	}
+}
+
+.info-list {
+	display: grid;
+	grid-template-columns: minmax(120px, 1fr) 3fr;
+	margin: 0;
+}
+
+.info-list>dt,
+.info-list>dd {
+	padding: var(--spacing-md);
+	margin: 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+/* 項目名 */
+.info-list>dt {
+	background: var(--color-background);
+	font-weight: bold;
+}
+
+/* 項目内容 */
+.info-list>dd {
+	background: var(--color-white);
+	min-width: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* 注意メッセージ */
+.warning-message {
+	padding: var(--spacing-md);
+	margin-bottom: var(--spacing-lg);
+	color: var(--color-danger);
+	background: var(--color-danger-background);
+	border: 1px solid var(--color-danger);
+	border-radius: var(--radius-md);
+}
+
+/* 画面幅が狭い場合 */
+@media (max-width: 768px) {
+	.info-list {
+		grid-template-columns: 1fr;
+	}
+
+	.info-list>dt {
+		border-bottom: none;
+	}
+}
+
+
+.completion-card {
+	max-width: 720px;
+	margin: var(--spacing-xl) auto;
+	padding: var(--spacing-xl);
+	text-align: center;
+}
+
+.completion-card h1 {
+	margin-bottom: var(--spacing-lg);
+}
+
+.completion-message {
+	margin-bottom: var(--spacing-lg);
+	font-size: 18px;
+}
+
+/* 完了アイコン */
+.completion-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 72px;
+	height: 72px;
+	margin: 0 auto var(--spacing-lg);
+
+	background: var(--color-secondary);
+	color: var(--color-text);
+	border-radius: 50%;
+
+	font-size: 36px;
+	font-weight: bold;
+}
