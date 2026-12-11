@@ -1,60 +1,53 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>勤務者登録確認 | medITrail</title>
-</head>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout :: layout('勤務者登録確認',~{common/header :: admin-header('empList')},~{::main},null)}">
 
 <body>
-	<header>
-		<p>電子カルテ支援システム medITrail</p>
-		<div class="login-user-info">
-			<span th:text="${session.loginUserName}"></span>
-			<span th:text="${session.loginJobType}"></span>
-		</div>
-		<nav aria-label="共通メニュー">
-
-			<ul>
-				<li>
-					<a th:href="@{/admin/empList}">勤務者管理</a>
-				</li>
-				<li>
-					<form th:action="@{/logout}" method="post">
-						<button type="submit">ログアウト</button>
-					</form>
-				</li>
-			</ul>
-		</nav>
-	</header>
-
 	<main>
-		<h1>勤務者登録確認</h1>
-		<p>入力内容を確認し、登録ボタンを押してください。</p>
 
-		<form th:action="@{/admin/empRegistCompletion}" th:object="${employeeInformationRegistrationForm}"
-			method="post">
+		<section class="card form-container">
 
-			<dl>
-				<dt>勤務者名</dt>
-				<dd th:text="*{empName}">サンプル勤務者</dd>
+			<h1>勤務者登録確認</h1>
 
-				<dt>職種</dt>
-				<dd th:text="*{jobType}">医師</dd>
+			<p class="description">
+				入力内容を確認し、登録ボタンを押してください。
+			</p>
 
-				<dt>パスワード</dt>
-				<dd>非表示</dd>
-			</dl>
+			<form th:action="@{/admin/empRegistCompletion}" th:object="${employeeInformationRegistrationForm}"
+				method="post">
 
-			<input type="hidden" th:field="*{empName}">
-			<input type="hidden" th:field="*{jobType}">
+				<dl class="info-list">
 
-			<div>
-				<button type="submit">登録する</button>
-				<button type="submit" th:formaction="@{/admin/empRegist/back}">戻る</button>
-			</div>
-		</form>
+					<dt>勤務者名</dt>
+					<dd th:text="*{empName}">サンプル勤務者</dd>
+
+					<dt>職種</dt>
+					<dd th:text="*{jobType}">医師</dd>
+
+					<dt>パスワード</dt>
+					<dd>非表示</dd>
+
+				</dl>
+
+				<input type="hidden" th:field="*{empName}">
+				<input type="hidden" th:field="*{jobType}">
+
+				<div class="form-actions">
+
+					<button type="submit" th:formaction="@{/admin/empRegist/back}" class="btn btn-secondary">
+						戻る
+					</button>
+
+					<button type="submit" class="btn btn-success">
+						登録する
+					</button>
+
+				</div>
+
+			</form>
+
+		</section>
+
 	</main>
 </body>
 

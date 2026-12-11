@@ -25,7 +25,7 @@ public class EmployeeInformationListController {
 
 		Integer hosId = (Integer) session.getAttribute("hosId");
 
-		List<Employee> employeeList = employeeRepository.findByHosIdAndDeleteFlag(hosId, 0);
+		List<Employee> employeeList = employeeRepository.findByHosIdAndDeleteFlagOrderByEmpIdAsc(hosId, 0);
 
 		model.addAttribute("employeeList", employeeList);
 

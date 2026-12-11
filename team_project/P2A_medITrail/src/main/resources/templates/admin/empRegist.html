@@ -1,70 +1,84 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>勤務者登録 | medITrail</title>
-</head>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout :: layout('勤務者登録',~{common/header :: admin-header('empList')},~{::main},null)}">
 
 <body>
-	<header>
-		<p>電子カルテ支援システム medITrail</p>
-		<div class="login-user-info">
-			<span th:text="${session.loginUserName}"></span>
-			<span th:text="${session.loginJobType}"></span>
-		</div>
-		<nav aria-label="共通メニュー">
-
-			<ul>
-				<li>
-					<a th:href="@{/admin/empList}">勤務者管理</a>
-				</li>
-				<li>
-					<form th:action="@{/logout}" method="post">
-						<button type="submit">ログアウト</button>
-					</form>
-				</li>
-			</ul>
-		</nav>
-	</header>
-
 	<main>
-		<h1>勤務者登録</h1>
-		<p>勤務者情報を入力してください。</p>
 
-		<form th:action="@{/admin/empRegistCheck}" method="post">
+		<section class="card form-container">
 
-			<div>
-				<label for="empName">勤務者名</label>
-				<input type="text" id="empName" name="empName"
-					th:value="${employeeInformationRegistrationForm?.empName}" required>
-			</div>
+			<h1>勤務者登録</h1>
 
+			<p class="description">
+				勤務者情報を入力してください。
+			</p>
 
+			<form th:action="@{/admin/empRegistCheck}" method="post">
 
-			<div>
-				<label for="jobType">職種</label>
-				<select id="jobType" name="jobType" required>
-					<option value="">選択してください</option>
-					<option value="医師" th:selected="${employeeInformationRegistrationForm?.jobType == '医師'}">医師</option>
-					<option value="看護師" th:selected="${employeeInformationRegistrationForm?.jobType == '看護師'}">看護師
-					</option>
-					<option value="受付/医療事務" th:selected="${employeeInformationRegistrationForm?.jobType == '受付/医療事務'}">
-						受付/医療事務</option>
-				</select>
-			</div>
+				<div class="form-group">
 
-			<div>
-				<label for="password"> パスワード</label>
-				<input type="password" id="password" name="password" autocomplete="new-password" required>
-			</div>
+					<label for="empName" class="form-label">
+						勤務者名
+					</label>
 
-			<div>
-				<button type="submit">確認する</button>
-				<a th:href="@{/admin/empList}">戻る</a>
-			</div>
-		</form>
+					<input type="text" id="empName" name="empName"
+						th:value="${employeeInformationRegistrationForm?.empName}" required>
+
+				</div>
+
+				<div class="form-group">
+
+					<label for="jobType" class="form-label">
+						職種
+					</label>
+
+					<select id="jobType" name="jobType" required>
+
+						<option value="">選択してください</option>
+
+						<option value="医師" th:selected="${employeeInformationRegistrationForm?.jobType == '医師'}">
+							医師
+						</option>
+
+						<option value="看護師" th:selected="${employeeInformationRegistrationForm?.jobType == '看護師'}">
+							看護師
+						</option>
+
+						<option value="受付/医療事務"
+							th:selected="${employeeInformationRegistrationForm?.jobType == '受付/医療事務'}">
+							受付/医療事務
+						</option>
+
+					</select>
+
+				</div>
+
+				<div class="form-group">
+
+					<label for="password" class="form-label">
+						パスワード
+					</label>
+
+					<input type="password" id="password" name="password" autocomplete="new-password" required>
+
+				</div>
+
+				<div class="form-actions">
+
+					<a th:href="@{/admin/empList}" class="btn btn-secondary">
+						戻る
+					</a>
+
+					<button type="submit" class="btn btn-primary">
+						確認する
+					</button>
+
+				</div>
+
+			</form>
+
+		</section>
+
 	</main>
 </body>
 
