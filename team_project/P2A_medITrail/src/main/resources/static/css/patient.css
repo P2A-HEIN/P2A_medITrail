@@ -1,0 +1,129 @@
+@charset "UTF-8";
+
+
+
+.patient-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: var(--spacing-md);
+	margin-top: var(--spacing-lg);
+}
+
+.patient-actions form {
+	margin: 0;
+}
+
+
+
+.questionnaire-item {
+	padding: var(--spacing-md) 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.questionnaire-item:last-child {
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+.questionnaire-item h3 {
+	margin: 0 0 var(--spacing-sm);
+}
+
+.questionnaire-date {
+	margin: 0 0 var(--spacing-md);
+	color: var(--color-text-muted);
+	font-size: var(--font-size-small);
+}
+
+/* AI要約の表示領域 */
+
+.ai-summary {
+	padding: var(--spacing-md);
+	margin-bottom: var(--spacing-md);
+	background: var(--color-background);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.ai-summary p {
+	margin: 0;
+}
+
+/* 問診票の原文表示 */
+
+.questionnaire-original {
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+
+.questionnaire-original summary {
+	padding: var(--spacing-md);
+	background: var(--color-background);
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.questionnaire-original summary:hover {
+	background: var(--color-table-hover);
+}
+
+.questionnaire-original[open] summary {
+	border-bottom: 1px solid var(--color-border);
+}
+
+.questionnaire-original .info-list {
+	margin: var(--spacing-md);
+}
+
+
+
+.medical-record-table {
+	min-width: 900px;
+}
+
+.medical-record-table th,
+.medical-record-table td {
+	vertical-align: top;
+}
+
+.record-date {
+	white-space: nowrap;
+}
+
+.record-content {
+	min-width: 280px;
+}
+
+.record-content strong {
+	display: block;
+}
+
+.record-content p {
+	margin: var(--spacing-xs) 0 var(--spacing-md);
+}
+
+.record-content p:last-child {
+	margin-bottom: 0;
+}
+
+.medical-record-table .btn {
+	white-space: nowrap;
+}
+
+
+@media (max-width: 768px) {
+
+	.patient-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.patient-actions .btn,
+	.patient-actions form {
+		width: 100%;
+	}
+
+}

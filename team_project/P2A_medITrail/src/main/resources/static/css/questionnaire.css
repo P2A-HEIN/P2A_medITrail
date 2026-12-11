@@ -1,0 +1,123 @@
+@charset "UTF-8";
+
+/* 問診票画面全体 */
+.questionnaire-container {
+	max-width: 1000px;
+	margin: 0 auto;
+}
+
+/* 問診票の説明 */
+.questionnaire-container .description {
+	font-size: var(--font-size-base);
+}
+
+/* 質問ごとの見出し */
+.question-title {
+	margin-bottom: var(--spacing-md);
+	font-size: var(--font-size-heading);
+	font-weight: bold;
+	padding-left: var(--spacing-sm);
+	border-left: 5px solid var(--color-primary);
+}
+
+/* 症状カテゴリーの配置 */
+.symptom-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-md);
+}
+
+/* 症状カテゴリー */
+.symptom-category {
+	min-width: 0;
+	margin: 0;
+	padding: var(--spacing-md);
+	background: var(--color-background);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.symptom-category legend {
+	padding: 0 var(--spacing-sm);
+	font-size: 18px;
+}
+
+/* 症状選択肢 */
+.symptom-category .choice-group {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 選択ボタン */
+.questionnaire-container .choice-item {
+	min-height: 52px;
+	padding: var(--spacing-md);
+	font-size: var(--font-size-base);
+}
+
+/* チェックボックス・ラジオボタン */
+.questionnaire-container input[type="checkbox"],
+.questionnaire-container input[type="radio"] {
+	width: 22px;
+	height: 22px;
+}
+
+/* 選択中の項目 */
+.questionnaire-container .choice-item:has(input:checked) {
+	background: var(--color-secondary);
+	border-color: var(--color-focus);
+}
+
+/* 選択肢と詳細入力欄の間隔 */
+.questionnaire-detail {
+	margin-top: var(--spacing-lg);
+}
+
+/* 詳細入力欄 */
+.questionnaire-container textarea {
+	min-height: 100px;
+}
+
+/* 問診票送信ボタン */
+.questionnaire-container .form-actions .btn {
+	min-height: 52px;
+	padding: var(--spacing-md) var(--spacing-lg);
+}
+
+/* 完了画面の案内 */
+.questionnaire-notice {
+	padding: var(--spacing-md);
+	margin: var(--spacing-lg) 0;
+	background: var(--color-background);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.questionnaire-notice p {
+	margin: 0;
+}
+
+.questionnaire-notice p+p {
+	margin-top: var(--spacing-md);
+}
+
+/* タブレット・スマートフォン対応 */
+@media (max-width: 768px) {
+
+	.symptom-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.questionnaire-container .choice-item {
+		flex: 1;
+	}
+
+}
+
+@media (max-width: 480px) {
+
+	.symptom-category .choice-group {
+		grid-template-columns: 1fr;
+	}
+
+}

@@ -1,182 +1,374 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>問診票の入力 | medITrail</title>
-</head>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout :: layout('問診票の入力',~{common/header :: simple-header},~{::main},'/css/questionnaire.css')}">
 
 <body>
-	<header>
-		<p>電子カルテ支援システム medITrail</p>
-	</header>
-
 	<main>
-		<h1>問診票の入力</h1>
-		<p>当てはまる項目を選び、症状について教えてください。</p>
 
-		<!-- 表示確認用です。患者の特定、入力内容の受け渡しと保存は後で連携します。 -->
-		<form th:action="@{/patient/questionnaireInputCompletion}" method="post">
-			<!-- patIdは問診票を開く際にControllerから設定します。 -->
-			<input type="hidden" name="patId" th:value="${patId}">
+		<div class="questionnaire-container">
 
-			<fieldset>
-				<legend>今日はどのような症状がありますか？</legend>
-				<p>当てはまるものをすべて選択してください。</p>
+			<h1>問診票の入力</h1>
 
-				<fieldset>
-					<legend>耳</legend>
-					<div>
-						<input type="checkbox" id="symptom-ear-pain" name="symptoms" value="耳の痛み">
-						<label for="symptom-ear-pain">耳の痛み</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-ear-discharge" name="symptoms" value="耳だれ">
-						<label for="symptom-ear-discharge">耳だれ</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-tinnitus" name="symptoms" value="耳鳴り">
-						<label for="symptom-tinnitus">耳鳴り</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-hearing" name="symptoms" value="聞こえにくさ">
-						<label for="symptom-hearing">聞こえにくさ</label>
-					</div>
-				</fieldset>
-
-				<fieldset>
-					<legend>鼻</legend>
-					<div>
-						<input type="checkbox" id="symptom-nasal-congestion" name="symptoms" value="鼻づまり">
-						<label for="symptom-nasal-congestion">鼻づまり</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-runny-nose" name="symptoms" value="鼻水">
-						<label for="symptom-runny-nose">鼻水</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-sneezing" name="symptoms" value="くしゃみ">
-						<label for="symptom-sneezing">くしゃみ</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-hay-fever" name="symptoms" value="花粉症">
-						<label for="symptom-hay-fever">花粉症</label>
-					</div>
-				</fieldset>
-
-				<fieldset>
-					<legend>のど</legend>
-					<div>
-						<input type="checkbox" id="symptom-throat-pain" name="symptoms" value="のどの痛み">
-						<label for="symptom-throat-pain">のどの痛み</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-hoarseness" name="symptoms" value="声のかすれ">
-						<label for="symptom-hoarseness">声のかすれ</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-phlegm" name="symptoms" value="痰が絡む">
-						<label for="symptom-phlegm">痰が絡む</label>
-					</div>
-				</fieldset>
-
-				<fieldset>
-					<legend>その他</legend>
-					<div>
-						<input type="checkbox" id="symptom-dizziness" name="symptoms" value="めまい">
-						<label for="symptom-dizziness">めまい</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-fever" name="symptoms" value="発熱">
-						<label for="symptom-fever">発熱</label>
-					</div>
-					<div>
-						<input type="checkbox" id="symptom-cough" name="symptoms" value="せき">
-						<label for="symptom-cough">せき</label>
-					</div>
-				</fieldset>
-			</fieldset>
-
-			<div>
-				<label for="symptomsDetail">症状について詳しく教えてください（任意）</label>
-				<textarea id="symptomsDetail" name="symptomsDetail" rows="4"></textarea>
-			</div>
-
-			<div>
-				<label for="onsetPeriod">症状はいつ頃からありますか？（必須）</label>
-				<select id="onsetPeriod" name="onsetPeriod" required>
-					<option value="">選択してください</option>
-					<option value="今日から">今日から</option>
-					<option value="昨日から">昨日から</option>
-					<option value="2～3日前から">2～3日前から</option>
-					<option value="1週間以内">1週間以内</option>
-					<option value="1週間以上前から">1週間以上前から</option>
-					<option value="その他・わからない">その他・わからない</option>
-				</select>
-			</div>
-			<div>
-				<label for="onsetDate">症状が始まった日（分かる場合）</label>
-				<input type="date" id="onsetDate" name="onsetDate">
-			</div>
-
-			<!-- onsetPeriodとonsetDateの扱いはController連携時に統一します。 -->
-			<fieldset>
-				<legend>アレルギーはありますか？（任意）</legend>
-				<input type="radio" id="allergy-none" name="allergyStatus" value="なし">
-				<label for="allergy-none">なし</label>
-				<input type="radio" id="allergy-present" name="allergyStatus" value="あり">
-				<label for="allergy-present">あり</label>
-				<input type="radio" id="allergy-unknown" name="allergyStatus" value="わからない">
-				<label for="allergy-unknown">わからない</label>
-				<div>
-					<label for="allergy">アレルギーの内容</label>
-					<textarea id="allergy" name="allergy" rows="2"></textarea>
-				</div>
-			</fieldset>
-
-			<fieldset>
-				<legend>服用中の薬はありますか？（任意）</legend>
-				<input type="radio" id="medications-none" name="medicationsStatus" value="なし">
-				<label for="medications-none">なし</label>
-				<input type="radio" id="medications-present" name="medicationsStatus" value="あり">
-				<label for="medications-present">あり</label>
-				<input type="radio" id="medications-unknown" name="medicationsStatus" value="わからない">
-				<label for="medications-unknown">わからない</label>
-				<div>
-					<label for="takingMedications">薬の名前や服用状況</label>
-					<textarea id="takingMedications" name="takingMedications" rows="2"></textarea>
-				</div>
-			</fieldset>
-
-			<fieldset>
-				<legend>過去に大きな病気の治療や手術を受けたことはありますか？（任意）</legend>
-				<input type="radio" id="history-none" name="medicalHistoryStatus" value="なし">
-				<label for="history-none">なし</label>
-				<input type="radio" id="history-present" name="medicalHistoryStatus" value="あり">
-				<label for="history-present">あり</label>
-				<input type="radio" id="history-unknown" name="medicalHistoryStatus" value="わからない">
-				<label for="history-unknown">わからない</label>
-				<div>
-					<label for="medicalHistory">病気や手術の内容</label>
-					<textarea id="medicalHistory" name="medicalHistory" rows="2"></textarea>
-				</div>
-			</fieldset>
-
-			<div>
-				<label for="familyHistory">ご家族の病気など、伝えておきたいこと（任意）</label>
-				<textarea id="familyHistory" name="familyHistory" rows="2"></textarea>
-			</div>
-			<div>
-				<label for="others">その他、伝えたいことがあれば自由にご記入ください（任意）</label>
-				<textarea id="others" name="others" rows="4"></textarea>
-			</div>
-
-			<p>
-				<button type="submit">この内容で送信する</button>
-				<a th:href="@{/patient/patientSelection}">戻る</a>
+			<p class="description">
+				当てはまる項目を選び、症状について教えてください。
 			</p>
-		</form>
+
+			<form th:action="@{/patient/questionnaireInputCompletion}" method="post">
+
+				<input type="hidden" name="patId" th:value="${patId}">
+
+				<!-- 症状について -->
+				<section class="card">
+
+					<fieldset>
+
+						<legend class="question-title">
+							今日はどのような症状がありますか？
+						</legend>
+
+						<p class="description">
+							当てはまるものをすべて選択してください。
+						</p>
+
+						<div class="symptom-grid">
+
+							<!-- 耳 -->
+							<fieldset class="symptom-category">
+
+								<legend>耳</legend>
+
+								<div class="choice-group">
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-ear-pain" name="symptoms" value="耳の痛み">
+										耳の痛み
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-ear-discharge" name="symptoms" value="耳だれ">
+										耳だれ
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-tinnitus" name="symptoms" value="耳鳴り">
+										耳鳴り
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-hearing" name="symptoms" value="聞こえにくさ">
+										聞こえにくさ
+									</label>
+
+								</div>
+
+							</fieldset>
+
+							<!-- 鼻 -->
+							<fieldset class="symptom-category">
+
+								<legend>鼻</legend>
+
+								<div class="choice-group">
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-nasal-congestion" name="symptoms"
+											value="鼻づまり">
+										鼻づまり
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-runny-nose" name="symptoms" value="鼻水">
+										鼻水
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-sneezing" name="symptoms" value="くしゃみ">
+										くしゃみ
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-hay-fever" name="symptoms" value="花粉症">
+										花粉症
+									</label>
+
+								</div>
+
+							</fieldset>
+
+							<!-- のど -->
+							<fieldset class="symptom-category">
+
+								<legend>のど</legend>
+
+								<div class="choice-group">
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-throat-pain" name="symptoms" value="のどの痛み">
+										のどの痛み
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-hoarseness" name="symptoms" value="声のかすれ">
+										声のかすれ
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-phlegm" name="symptoms" value="痰が絡む">
+										痰が絡む
+									</label>
+
+								</div>
+
+							</fieldset>
+
+							<!-- その他 -->
+							<fieldset class="symptom-category">
+
+								<legend>その他</legend>
+
+								<div class="choice-group">
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-dizziness" name="symptoms" value="めまい">
+										めまい
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-fever" name="symptoms" value="発熱">
+										発熱
+									</label>
+
+									<label class="choice-item">
+										<input type="checkbox" id="symptom-cough" name="symptoms" value="せき">
+										せき
+									</label>
+
+								</div>
+
+							</fieldset>
+
+						</div>
+
+					</fieldset>
+
+					<div class="form-group">
+
+						<label for="symptomsDetail" class="form-label">
+							症状について詳しく教えてください（任意）
+						</label>
+
+						<textarea id="symptomsDetail" name="symptomsDetail" rows="4"></textarea>
+
+					</div>
+
+				</section>
+
+				<!-- 発症時期について -->
+				<section class="card">
+
+					<h2>症状が始まった時期</h2>
+
+					<div class="form-group">
+
+						<label for="onsetPeriod" class="form-label">
+							症状はいつ頃からありますか？（必須）
+						</label>
+
+						<select id="onsetPeriod" name="onsetPeriod" required>
+
+							<option value="">選択してください</option>
+							<option value="今日から">今日から</option>
+							<option value="昨日から">昨日から</option>
+							<option value="2～3日前から">2～3日前から</option>
+							<option value="1週間以内">1週間以内</option>
+							<option value="1週間以上前から">1週間以上前から</option>
+							<option value="その他・わからない">その他・わからない</option>
+
+						</select>
+
+					</div>
+
+					<div class="form-group">
+
+						<label for="onsetDate" class="form-label">
+							症状が始まった日（分かる場合）
+						</label>
+
+						<input type="date" id="onsetDate" name="onsetDate">
+
+					</div>
+
+				</section>
+
+				<!-- アレルギーについて -->
+				<section class="card">
+
+					<fieldset>
+
+						<legend class="question-title">
+							アレルギーはありますか？（任意）
+						</legend>
+
+						<div class="choice-group">
+
+							<label class="choice-item">
+								<input type="radio" id="allergy-none" name="allergyStatus" value="なし">
+								なし
+							</label>
+
+							<label class="choice-item">
+								<input type="radio" id="allergy-present" name="allergyStatus" value="あり">
+								あり
+							</label>
+
+							<label class="choice-item">
+								<input type="radio" id="allergy-unknown" name="allergyStatus" value="わからない">
+								わからない
+							</label>
+
+						</div>
+
+						<div class="questionnaire-detail">
+
+							<label for="allergy" class="form-label">
+								アレルギーの内容
+							</label>
+
+							<textarea id="allergy" name="allergy" rows="2"></textarea>
+
+						</div>
+
+					</fieldset>
+
+				</section>
+
+				<!-- 服用中の薬について -->
+				<section class="card">
+
+					<fieldset>
+
+						<legend class="question-title">
+							服用中の薬はありますか？（任意）
+						</legend>
+
+						<div class="choice-group">
+
+							<label class="choice-item">
+								<input type="radio" id="medications-none" name="medicationsStatus" value="なし">
+								なし
+							</label>
+
+							<label class="choice-item">
+								<input type="radio" id="medications-present" name="medicationsStatus" value="あり">
+								あり
+							</label>
+
+							<label class="choice-item">
+								<input type="radio" id="medications-unknown" name="medicationsStatus" value="わからない">
+								わからない
+							</label>
+
+						</div>
+
+						<div class="questionnaire-detail">
+
+							<label for="takingMedications" class="form-label">
+								薬の名前や服用状況
+							</label>
+
+							<textarea id="takingMedications" name="takingMedications" rows="2"></textarea>
+
+						</div>
+
+					</fieldset>
+
+				</section>
+
+				<!-- 既往歴について -->
+				<section class="card">
+
+					<fieldset>
+
+						<legend class="question-title">
+							過去に大きな病気の治療や手術を受けたことはありますか？（任意）
+						</legend>
+
+						<div class="choice-group">
+
+							<label class="choice-item">
+								<input type="radio" id="history-none" name="medicalHistoryStatus" value="なし">
+								なし
+							</label>
+
+							<label class="choice-item">
+								<input type="radio" id="history-present" name="medicalHistoryStatus" value="あり">
+								あり
+							</label>
+
+							<label class="choice-item">
+								<input type="radio" id="history-unknown" name="medicalHistoryStatus" value="わからない">
+								わからない
+							</label>
+
+						</div>
+
+						<div class="questionnaire-detail">
+
+							<label for="medicalHistory" class="form-label">
+								病気や手術の内容
+							</label>
+
+							<textarea id="medicalHistory" name="medicalHistory" rows="2"></textarea>
+
+						</div>
+
+					</fieldset>
+
+				</section>
+
+				<!-- 家族歴・その他 -->
+				<section class="card">
+
+					<h2>その他の情報</h2>
+
+					<div class="form-group">
+
+						<label for="familyHistory" class="form-label">
+							ご家族の病気など、伝えておきたいこと（任意）
+						</label>
+
+						<textarea id="familyHistory" name="familyHistory" rows="2"></textarea>
+
+					</div>
+
+					<div class="form-group">
+
+						<label for="others" class="form-label">
+							その他、伝えたいことがあれば自由にご記入ください（任意）
+						</label>
+
+						<textarea id="others" name="others" rows="4"></textarea>
+
+					</div>
+
+				</section>
+
+				<div class="form-actions">
+
+					<a th:href="@{/patient/patientSelection}" class="btn btn-secondary">
+						戻る
+					</a>
+
+					<button type="submit" class="btn btn-success">
+						この内容で送信する
+					</button>
+
+				</div>
+
+			</form>
+
+		</div>
+
 	</main>
 </body>
 

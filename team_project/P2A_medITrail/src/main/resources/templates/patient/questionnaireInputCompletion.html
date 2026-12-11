@@ -1,37 +1,46 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>問診票送信完了 | medITrail</title>
-</head>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout :: layout('問診票送信完了',~{common/header :: simple-header},~{::main},'/css/questionnaire.css')}">
 
 <body>
-	<header>
-		<p>電子カルテ支援システム medITrail</p>
-	</header>
-
 	<main>
-		<h1>問診票の送信が完了しました</h1>
 
-		<p>ご回答ありがとうございました。</p>
+		<section class="card completion-card">
 
-		<p>
-			この画面を表示したまま、
-			受付または看護師に端末をお渡しください。
-		</p>
+			<div class="completion-icon" aria-hidden="true">
+				✓
+			</div>
 
-		<p>
-			入力内容を修正する必要がある場合は、
-			スタッフにお声がけください。
-		</p>
+			<h1>問診票の送信が完了しました</h1>
 
-		<p>
-			<a th:href="@{/patient/patientSelection}">
-				患者選択画面へ戻る
-			</a>
-		</p>
+			<p class="completion-message">
+				ご回答ありがとうございました。
+			</p>
+
+			<div class="questionnaire-notice">
+
+				<p>
+					この画面を表示したまま、
+					受付または看護師に端末をお渡しください。
+				</p>
+
+				<p>
+					入力内容を修正する必要がある場合は、
+					スタッフにお声がけください。
+				</p>
+
+			</div>
+
+			<div class="form-actions">
+
+				<a th:href="@{/patient/patientSelection}" class="btn btn-secondary">
+					患者選択画面へ戻る
+				</a>
+
+			</div>
+
+		</section>
+
 	</main>
 </body>
 

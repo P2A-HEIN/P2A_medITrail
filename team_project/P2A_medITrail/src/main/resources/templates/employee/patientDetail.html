@@ -1,88 +1,85 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>患者詳細 | medITrail</title>
-</head>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout :: layout('患者詳細',~{common/header :: employee-header('patientList')},~{::main},'/css/patient.css')}">
 
 <body>
-	<header>
-		<p>電子カルテ支援システム medITrail</p>
-		<div class="login-user-info">
-			<span th:text="${session.loginUserName}"></span>
-			<span th:text="${session.loginJobType}"></span>
-		</div>
-		<nav aria-label="共通メニュー">
-
-
-			<ul>
-				<li>
-					<a th:href="@{/employee/empTop}">トップ</a>
-				</li>
-				<li>
-					<a th:href="@{/employee/patientList}">患者管理</a>
-				</li>
-				<li>
-					<a th:href="@{/employee/operationGuide}">操作ガイド</a>
-				</li>
-				<li>
-					<form th:action="@{/logout}" method="post">
-						<button type="submit">ログアウト</button>
-					</form>
-				</li>
-			</ul>
-		</nav>
-	</header>
-
 	<main>
+
 		<h1>患者詳細</h1>
 
-		<section aria-labelledby="patient-title">
+		<!-- 患者情報 -->
+		<section class="card" aria-labelledby="patient-title">
+
 			<h2 id="patient-title">患者情報</h2>
-			<dl>
+
+			<dl class="info-list">
+
 				<dt>患者ID</dt>
 				<dd th:text="${patient.patId}">00000001</dd>
+
 				<dt>氏名</dt>
 				<dd th:text="${patient.patName}">サンプル患者</dd>
+
 				<dt>生年月日</dt>
 				<dd th:text="${#dates.format(patient.birth, 'yyyy-MM-dd')}">2000-01-01</dd>
+
 				<dt>性別</dt>
 				<dd th:text="${patient.gender == 1 ? '男性' : (patient.gender == 2 ? '女性' : '未設定')}">未設定</dd>
+
 			</dl>
-			<div>
-				<a th:href="@{/employee/patientEdit(patId=${patient.patId})}">患者情報を編集する</a>
+
+			<div class="patient-actions">
+
+				<a th:href="@{/employee/patientEdit(patId=${patient.patId})}" class="btn btn-primary">
+					患者情報を編集する
+				</a>
+
 				<form th:action="@{/employee/patientDeleteCheck}" method="post">
+
 					<input type="hidden" name="patId" th:value="${patient.patId}">
-					<button type="submit">患者情報を削除する</button>
+
+					<button type="submit" class="btn btn-danger">
+						患者情報を削除する
+					</button>
+
 				</form>
+
 			</div>
+
 		</section>
 
 
-		<section aria-labelledby="questionnaire-title">
+		<!-- 問診票・AI要約 -->
+		<section class="card" aria-labelledby="questionnaire-title">
+
 			<h2 id="questionnaire-title">問診票・AI要約</h2>
 
-			<p th:if="${#lists.isEmpty(questionnaireList)}">
+			<p th:if="${#lists.isEmpty(questionnaireList)}" class="empty-message">
 				問診票はまだ提出されていません。
 			</p>
 
-			<div th:each="questionnaire : ${questionnaireList}">
+			<div th:each="questionnaire : ${questionnaireList}" class="questionnaire-item">
+
 				<h3>AI要約</h3>
 
-				<p th:text="${#dates.format(questionnaire.inputDate, 'yyyy-MM-dd HH:mm')}">
+				<p class="questionnaire-date" th:text="${#dates.format(questionnaire.inputDate, 'yyyy-MM-dd HH:mm')}">
 					2026-11-16 10:00
 				</p>
 
-				<p th:text="${questionnaire.aiSummary}" style="white-space: pre-wrap;">
-					AI要約がここに表示されます。
-				</p>
+				<div class="ai-summary">
+
+					<p th:text="${questionnaire.aiSummary}" class="text-content">
+						AI要約がここに表示されます。
+					</p>
+
+				</div>
 
 				<details class="questionnaire-original">
+
 					<summary>問診票の原文を表示する</summary>
 
-					<dl style="white-space: pre-wrap;">
+					<dl class="info-list">
+
 						<dt>症状</dt>
 						<dd th:text="${questionnaire.symptoms ?: '記録なし'}">鼻水</dd>
 
@@ -95,7 +92,8 @@
 						<dt>発症日</dt>
 						<dd
 							th:text="${questionnaire.onsetDate != null ? #dates.format(questionnaire.onsetDate, 'yyyy-MM-dd') : '記録なし'}">
-							2026-12-04</dd>
+							2026-12-04
+						</dd>
 
 						<dt>アレルギーの有無</dt>
 						<dd th:text="${questionnaire.allergyStatus ?: '記録なし'}">あり</dd>
@@ -120,86 +118,131 @@
 
 						<dt>その他</dt>
 						<dd th:text="${questionnaire.others ?: '記録なし'}">記録なし</dd>
+
 					</dl>
+
 				</details>
 
-				<hr>
 			</div>
+
 		</section>
 
 
-		<section aria-labelledby="records-title">
-			<h2 id="records-title">カルテ一覧</h2>
-			<p th:if="${!#lists.isEmpty(questionnaireList)}">
-				<a
-					th:href="@{/employee/medicalRecordRegist(patId=${patient.patId},questionnaireId=${questionnaireList[0].questionnaireId})}">カルテを作成する</a>
-			</p>
-			<table>
-				<caption>患者のカルテ記録</caption>
-				<thead>
-					<tr>
-						<th scope="col">作成日時</th>
-						<th scope="col">作成者</th>
-						<th scope="col">最終更新日時</th>
-						<th scope="col">最終更新者</th>
-						<th scope="col">カルテ内容</th>
-						<th scope="col">操作</th>
-					</tr>
-				</thead>
+		<!-- カルテ一覧 -->
+		<section class="card" aria-labelledby="records-title">
 
-				<tbody>
-					<tr th:each="record : ${medicalRecordList}">
-						<td th:text="${#dates.format(record.createdDate, 'yyyy-MM-dd HH:mm')}">
-							2026-10-30 14:30
-						</td>
-						<td
-							th:text="${employeeNameMap[record.createdEmpId] != null ? employeeNameMap[record.createdEmpId] : '不明'}">
-							サンプル勤務者
-						</td>
-						<td th:text="${#dates.format(record.updatedDate, 'yyyy-MM-dd HH:mm')}">
-							2026-10-30 15:00
-						</td>
-						<td
-							th:text="${employeeNameMap[record.updatedEmpId] != null ? employeeNameMap[record.updatedEmpId] : '不明'}">
-							サンプル勤務者
-						</td>
-						<td>
-							<strong>診断内容</strong>
-							<p th:text="${record.diagnosisDetails}" style="white-space: pre-wrap;">
-								サンプル診断内容
-							</p>
+			<div class="card-header">
 
-							<strong>処置内容</strong>
-							<p th:text="${record.treatmentDetails}" style="white-space: pre-wrap;">
-								サンプル処置内容
-							</p>
+				<h2 id="records-title">カルテ一覧</h2>
 
-							<strong>処方内容</strong>
-							<p th:text="${record.prescriptionDetails}" style="white-space: pre-wrap;">
-								サンプル処方内容
-							</p>
+				<a th:if="${!#lists.isEmpty(questionnaireList)}"
+					th:href="@{/employee/medicalRecordRegist(patId=${patient.patId},questionnaireId=${questionnaireList[0].questionnaireId})}"
+					class="btn btn-primary">
+					カルテを作成する
+				</a>
 
-							<strong>備考</strong>
-							<p th:text="${record.remarks}" style="white-space: pre-wrap;">
-								サンプル備考
-							</p>
-						</td>
-						<td>
-							<a th:href="@{/employee/medicalRecordEdit(medId=${record.medId})}">
-								編集する
-							</a>
-						</td>
-					</tr>
+			</div>
 
-					<tr th:if="${#lists.isEmpty(medicalRecordList)}">
-						<td colspan="6">カルテはまだ登録されていません。</td>
-					</tr>
-				</tbody>
+			<div class="table-container">
 
-			</table>
+				<table class="medical-record-table">
+
+					<caption>患者のカルテ記録</caption>
+
+					<thead>
+						<tr>
+							<th scope="col">作成日時</th>
+							<th scope="col">作成者</th>
+							<th scope="col">最終更新日時</th>
+							<th scope="col">最終更新者</th>
+							<th scope="col">カルテ内容</th>
+							<th scope="col">操作</th>
+						</tr>
+					</thead>
+
+					<tbody>
+
+						<tr th:each="record : ${medicalRecordList}">
+
+							<td class="record-date" th:text="${#dates.format(record.createdDate, 'yyyy-MM-dd HH:mm')}">
+								2026-10-30 14:30
+							</td>
+
+							<td
+								th:text="${employeeNameMap[record.createdEmpId] != null ? employeeNameMap[record.createdEmpId] : '不明'}">
+								サンプル勤務者
+							</td>
+
+							<td class="record-date" th:text="${#dates.format(record.updatedDate, 'yyyy-MM-dd HH:mm')}">
+								2026-10-30 15:00
+							</td>
+
+							<td
+								th:text="${employeeNameMap[record.updatedEmpId] != null ? employeeNameMap[record.updatedEmpId] : '不明'}">
+								サンプル勤務者
+							</td>
+
+							<td class="record-content">
+
+								<strong>診断内容</strong>
+								<p th:text="${record.diagnosisDetails}" class="text-content">
+									サンプル診断内容
+								</p>
+
+								<strong>処置内容</strong>
+								<p th:text="${record.treatmentDetails}" class="text-content">
+									サンプル処置内容
+								</p>
+
+								<strong>処方内容</strong>
+								<p th:text="${record.prescriptionDetails}" class="text-content">
+									サンプル処方内容
+								</p>
+
+								<strong>備考</strong>
+								<p th:text="${record.remarks}" class="text-content">
+									サンプル備考
+								</p>
+
+							</td>
+
+							<td>
+
+								<a th:href="@{/employee/medicalRecordEdit(medId=${record.medId})}"
+									class="btn btn-primary">
+									編集する
+								</a>
+
+							</td>
+
+						</tr>
+
+						<tr th:if="${#lists.isEmpty(medicalRecordList)}">
+
+							<td colspan="6" class="empty-message">
+								カルテはまだ登録されていません。
+							</td>
+
+						</tr>
+
+					</tbody>
+
+				</table>
+
+			</div>
+
 		</section>
 
-		<a th:href="@{/employee/patientList}">患者一覧へ戻る</a>
+
+		<!-- 戻るボタン -->
+		<div class="form-actions">
+
+			<a th:href="@{/employee/patientList}" class="btn btn-secondary">
+				患者一覧へ戻る
+			</a>
+
+		</div>
+
 	</main>
 </body>
 

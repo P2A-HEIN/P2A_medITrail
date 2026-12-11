@@ -114,6 +114,7 @@ button:disabled {
 	margin-bottom: var(--spacing-md);
 }
 
+.card-header h1,
 .card-header h2 {
 	margin: 0;
 }
