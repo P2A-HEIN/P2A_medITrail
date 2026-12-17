@@ -9,11 +9,11 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class LogoutController {
 
-    @RequestMapping(path="/logout", method=RequestMethod.POST)
-    public String logout(HttpSession session) {
-    	session.invalidate();
+	@RequestMapping(path = "/logout", method = RequestMethod.POST)
+	public String logout(HttpSession session) {
+		session.invalidate();
 
-        return "login";
-    }
+		return "redirect:/";
+	}
 
 }
